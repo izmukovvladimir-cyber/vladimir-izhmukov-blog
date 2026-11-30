@@ -1123,6 +1123,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://blog.vladimir-izhmukov.ru/guides/kak-udalit-post-v-instagram/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://blog.vladimir-izhmukov.ru/guides/kak-udalit-soobshchenie-telegram/</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -1538,7 +1544,7 @@
   </url>
   <url>
     <loc>https://blog.vladimir-izhmukov.ru/guides/midjourney/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -1880,7 +1886,7 @@
   </url>
   <url>
     <loc>https://blog.vladimir-izhmukov.ru/guides/neyroset-dlya-memov/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2985,6 +2991,12 @@
   <url>
     <loc>https://blog.vladimir-izhmukov.ru/guides/socratic/</loc>
     <lastmod>2026-11-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://blog.vladimir-izhmukov.ru/guides/sohranennoe-v-instagram/</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

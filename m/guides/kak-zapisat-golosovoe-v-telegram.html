@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Как записать голосовое в Телеграм: без удержания кнопки, с паузой, обрезкой и одноразовое, 2026 — Владимир Ижмуков</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gf-styles.css?v=26130666a3">
+  <script>try{if(localStorage.getItem("gfTheme")==="dark")document.documentElement.classList.add("theme-dark");}catch(e){}</script>
+<style>
+  html, body { margin:0; background:var(--bg-light,#FAF7F2); }
+</style>
+<meta name="description" content="Как записать голосовое сообщение в Телеграм: удерживать микрофон или закрепить запись свайпом вверх, поставить на паузу, обрезать начало и конец, дописать кусок и отправить голосовое, которое слушают один раз. Проверено 2 декабря 2026.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://blog.vladimir-izhmukov.ru/guides/kak-zapisat-golosovoe-v-telegram/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Владимир Ижмуков">
+<meta property="og:title" content="Как записать голосовое в Телеграм: без удержания кнопки, с паузой, обрезкой и одноразовое, 2026">
+<meta property="og:description" content="Как записать голосовое сообщение в Телеграм: удерживать микрофон или закрепить запись свайпом вверх, поставить на паузу, обрезать начало и конец, дописать кусок и отправить голосовое, которое слушают один раз. Проверено 2 декабря 2026.">
+<meta property="og:url" content="https://blog.vladimir-izhmukov.ru/guides/kak-zapisat-golosovoe-v-telegram/">
+<meta property="og:image" content="https://blog.vladimir-izhmukov.ru/covers/kak-zapisat-golosovoe-v-telegram.webp?v=4a1197874a">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Как записать голосовое в Телеграм: без удержания кнопки, с паузой, обрезкой и одноразовое, 2026">
+<meta property="og:locale" content="ru_RU">
+<meta property="article:published_time" content="2026-12-02T08:00:00Z">
+<meta property="article:modified_time" content="2026-12-02T08:00:00Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как записать голосовое в Телеграм: без удержания кнопки, с паузой, обрезкой и одноразовое, 2026">
+<meta name="twitter:description" content="Как записать голосовое сообщение в Телеграм: удерживать микрофон или закрепить запись свайпом вверх, поставить на паузу, обрезать начало и конец, дописать кусок и отправить голосовое, которое слушают один раз. Проверено 2 декабря 2026.">
+<meta name="twitter:image" content="https://blog.vladimir-izhmukov.ru/covers/kak-zapisat-golosovoe-v-telegram.webp?v=4a1197874a">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/markdown" href="/guides/kak-zapisat-golosovoe-v-telegram.md">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://blog.vladimir-izhmukov.ru/#organization",
+      "name": "Владимир Ижмуков",
+      "url": "https://vladimir-izhmukov.ru",
+      "logo": "https://blog.vladimir-izhmukov.ru/images/logo-vladimir.png",
+      "sameAs": [
+        "https://t.me/izhmukov_777",
+        "https://vladimir-izhmukov.ru"
+      ]
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-zapisat-golosovoe-v-telegram/#article",
+      "headline": "Как записать голосовое в Телеграм: без удержания кнопки, с паузой, обрезкой и одноразовое, 2026",
+      "description": "Как записать голосовое сообщение в Телеграм: удерживать микрофон или закрепить запись свайпом вверх, поставить на паузу, обрезать начало и конец, дописать кусок и отправить голосовое, которое слушают один раз. Проверено 2 декабря 2026.",
+      "datePublished": "2026-12-02T08:00:00Z",
+      "dateModified": "2026-12-02T08:00:00Z",
+      "inLanguage": "ru",
+      "keywords": "telegram",
+      "author": {
+        "@type": "Person",
+        "name": "Владимир Ижмуков",
+        "url": "https://t.me/izhmukov_777"
+      },
+      "publisher": {
+        "@id": "https://blog.vladimir-izhmukov.ru/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-zapisat-golosovoe-v-telegram/"
+      },
+      "url": "https://blog.vladimir-izhmukov.ru/guides/kak-zapisat-golosovoe-v-telegram/",
+      "image": "https://blog.vladimir-izhmukov.ru/covers/kak-zapisat-golosovoe-v-telegram.webp",
+      "articleSection": "Claude Code",
+      "articleBody": "Как записать голосовое в Телеграм Владимир Ижмуков · автор системы роста Instagram через короткие ролики Чтобы записать голосовое в Телеграм, нажмите и удерживайте значок микрофона справа от поля ввода, говорите и отпустите палец, сообщение уйдёт. Чтобы не держать кнопку, во время записи проведите пальцем вверх: запись закрепится, и руки освободятся. В закреплённом режиме, по FAQ Telegram, запись можно поставить на паузу и продолжить, обрезать начало или конец, а в личном чате сделать сообщение одноразовым. Ниже по шагам каждый режим, таблица функций записи и мои правила для голосовых, которые дослушивают. Как записать голосовое сообщение в Telegram Голосовое сообщение в Telegram записывается кнопкой микрофона в поле ввода. Порядок по FAQ Telegram: 1. Откройте чат. 2. В мобильном приложении справа от поля ввода найдите значок микрофона. Если там значок камеры, нажмите его один раз: кнопка переключится на микрофон. 3. Нажмите и удерживайте микрофон. 4. Говорите, не отпуская палец. 5. Отпустите палец, чтобы отправить. Одно нажатие на значок переключает режим между голосовым и круглым видеосообщением. Если вместо микрофона стоит камера, вы в режиме кружка. Про кружки есть отдельная статья: кружок в Телеграм. Как записать голосовое без удержания кнопки Закреплённая запись это режим, в котором Telegram продолжает записывать голос после того, как вы убрали палец. Чтобы включить его, по FAQ Telegram, во время записи проведите пальцем вверх. 1. Нажмите и удерживайте микрофон. 2. Не отпуская, проведите пальцем вверх, чтобы закрепить запись. 3. Отпустите палец, запись продолжится. 4. Когда закончите, нажмите кнопку отправки. В закреплённом режиме отправку вы подтверждаете сами, и он открывает остальные функции: паузу, обрезку, одноразовую отправку. Как поставить голосовое на паузу Запись голосового в Telegram ставится на паузу без отправки. Блог Telegram описывает это так: во время записи голосового или видеосообщения можно поставить запись на паузу и продолжить позже, вместо того чтобы отправлять несколько сообщений. 1. Закрепите запись свайпом вверх. 2. Нажмите кнопку паузы. 3. Чтобы продолжить, снова нажмите значок микрофона. 4. Отправьте, когда закончите. Так удобно записывать сообщение кусками: сказали мысль, подумали, договорили. Получатель получит одно голосовое. Как обрезать голосовое перед отправкой Начало и конец голосового в Telegram обрезаются до отправки. Блог Telegram пишет: после записи можно сдвинуть точки начала и конца и оставить нужный фрагмент, переписывать с нуля не нужно. Функция появляется, когда вы закрепили запись свайпом вверх. 1. Закрепите запись и запишите сообщение. 2. Остановите запись паузой. 3. Сдвиньте края дорожки, чтобы убрать лишнее в начале и в конце. 4. Чтобы дописать ещё кусок, снова нажмите микрофон. 5. Отправьте. Блог Telegram описывает обрезку через точки начала и конца и дозапись продолжения. Если ошибка попала в конец записи, я ставлю паузу, сдвигаю конец дорожки и договариваю заново. Как отправить голосовое, которое слушают один раз Одноразовое голосовое удаляется после прослушивания и доступно в личном чате с собеседником: по документации Telegram самоуничтожение голосового работает только в личных чатах. FAQ Telegram: голосовые и видеосообщения можно отправить в режиме просмотра один раз, для этого закрепите запись свайпом вверх и нажмите значок одноразового просмотра перед отправкой. Блог Telegram при запуске написал, что такое сообщение проигрывается один раз и затем удаляется автоматически. Я использую его для того, что не должно оставаться в чате: адрес, личная просьба, черновая мысль. Функции записи голосовых в Telegram Обычная запись отправляется, когда вы отпускаете микрофон. Закреплённая ждёт вашей кнопки отправки и даёт паузу, обрезку и одноразовый режим. | Что нужно | Как сделать | Что требуется | |---|---|---| | Записать коротко | Удерживать микрофон и отпустить. | Подписка не требуется. | | Записать без удержания | Свайп вверх во время записи. | Подписка не требуется. | | Пауза и продолжение | Закрепить, пауза, снова микрофон. | Закреплённая запись. | | Обрезать начало и конец | Закрепить, остановить, сдвинуть края. | Закреплённая запись. | | Одноразовое | Закрепить, значок одноразового просмотра. | Личный чат и закреплённая запись. | | Расшифровать в текст | Значок «→A» у полученного голосового. | Бесплатная недельная квота, Premium или супергруппа с нужным уровнем бустов. | Как читать голосовые текстом, я разобрал в статье как перевести голосовое в текст в Телеграм. Почему голосовое не записывается Если Telegram снимает видео, коснитесь значка камеры, чтобы вернуть микрофон. Если запись звука не начинается, проверьте доступ приложения к микрофону. | Что происходит | Причина | Что сделать | |---|---|---| | Запись сразу уходит | В обычном режиме голосовое отправляется, когда палец отпущен. | Закрепить запись свайпом вверх. | | Вместо записи звука снимается видео | Включён режим кружка. | Нажать значок один раз, чтобы вернуть микрофон. | | Запись не…"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://blog.vladimir-izhmukov.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Гайды",
+          "item": "https://blog.vladimir-izhmukov.ru/library/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Claude Code",
+          "item": "https://blog.vladimir-izhmukov.ru/library/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Как записать голосовое в Телеграм: без удержания кнопки, с паузой, обрезкой и одноразовое, 2026",
+          "item": "https://blog.vladimir-izhmukov.ru/guides/kak-zapisat-golosovoe-v-telegram/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-zapisat-golosovoe-v-telegram/#faq",
+      "inLanguage": "ru",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как записать длинное голосовое в Телеграм?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Чтобы записать длинное голосовое в Telegram без удержания кнопки, закрепите запись свайпом вверх. Если нужен перерыв, поставьте паузу и продолжите."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли прослушать голосовое перед отправкой?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. В закреплённом режиме запись можно остановить, прослушать и обрезать до отправки."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как сделать голосовое, которое исчезнет?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В личном чате закрепите запись и перед отправкой нажмите значок одноразового просмотра. Сообщение удалится после прослушивания."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем голосовое отличается от кружка?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Голосовое передаёт только звук. Кружок это короткое видеосообщение круглой формы. Режим переключается одним нажатием на значок в поле ввода."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как переслать голосовое?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Если в меню голосового доступна команда «Переслать», выберите её и укажите чат. Из секретных чатов пересылка запрещена. Как пересылать без имени автора, я разобрал в статье как сделать репост в Телеграм."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/scroll-depth.js?v=91fb0fbb3f" data-ym="110633946" defer></script>
+<!-- analytics: Yandex.Metrika 110633946 -->
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(110633946,'init',{defer:true,webvisor:true,clickmap:true,trackLinks:true,accurateTrackBounce:true});</script>
+<script data-gfmr-ref>(function(){var r=document.referrer,s=0;try{var o=JSON.parse(sessionStorage.getItem('gfmr_ref')||'null');if(o){sessionStorage.removeItem('gfmr_ref');var a=Date.now()-o.t;if(o.u===location.pathname&&typeof o.t==='number'&&a>=0&&a<120000){r=typeof o.r==='string'?o.r:'';s=1;}}}catch(e){}ym(110633946,'hit',location.href,(r||s)?{referer:r}:{});})();</script>
+<style id="brand-tokens">:root{--accent:#bff03a;--ink:#16180f;--offwhite:#ffffff;--bg-light:#f6f4ec;--bg-dark:#14150f;--font-display:'Inter Tight',sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-ui:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace;--font-serif:'PT Serif', Georgia, 'Times New Roman', serif}</style>
+</head>
+<body data-content-group="article">
+  <div id="root"><div class="mobile-stage"><div class="phone home theme-light"><div class="gp-m"><div class="gp-header"><div class="gp-head-inner"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><span class="spacer"></span><div class="head-tools"><button class="gp-toggle" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8 5.6 5.6 0 1 0 13.2 9.6z" fill="currentColor"></path></svg></button><button class="m-burger" type="button" aria-label="Меню"><span></span><span></span><span></span></button></div></div></div><div class="m-drawer-scrim"><div class="m-drawer"><div class="m-drawer-head"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><button class="m-drawer-close" type="button">✕</button></div><nav class="m-drawer-nav"><a class="" href="/">Главная</a><a class="cur" href="/library/">Статьи</a><a class="" href="/instagram/">Instagram и рост</a><a class="" href="/neyroseti/">Нейросети для контента</a><a class="" href="/kontent/">Контент и воронки</a><a class="" href="/about/">О проекте</a></nav><div class="m-drawer-group">Сообщество</div><div class="m-drawer-foot"><a class="m-drawer-join" href="https://t.me/izhmukov777_bot?start=statya-blog">Забрать материалы в боте →</a></div></div></div><div class="m-banner"><span class="m-banner-txt">Забирай материалы в боте</span><a class="m-banner-cta" href="https://t.me/izhmukov777_bot?start=statya-blog">Забрать →</a></div><div class="m-content"><div class="m-cover"><img src="/covers/kak-zapisat-golosovoe-v-telegram.webp?v=4a1197874a" alt="Как записать голосовое в Телеграм: без удержания кнопки, с паузой, обрезкой и одноразовое, 2026" loading="eager"></div><div class="m-bc">Статьи</div><h1 class="m-h1">Как записать голосовое в Телеграм: без удержания кнопки, с паузой, обрезкой и одноразовое, 2026</h1><div class="m-copyrow"><button class="gp-copy" type="button" aria-label="Скопировать страницу для агента">⧉ Скопировать страницу</button></div><a class="gp-byline" href="https://t.me/Ai_realshift" target="_blank" rel="noopener" aria-label="Канал «Записки AI-энтузиаста»"><img class="gp-byline-av" src="/images/logo-vladimir.png" alt="" width="40" height="40" loading="lazy"><span class="gp-byline-txt"><span class="gp-byline-ch">AI Realshift</span><span class="gp-byline-au">Владимир Ижмуков</span></span></a><p class="m-desc">Как записать голосовое сообщение в Телеграм: удерживать микрофон или закрепить запись свайпом вверх, поставить на паузу, обрезать начало и конец, дописать кусок и отправить голосовое, которое слушают один раз. Проверено 2 декабря 2026.</p><div class="gp-article-body"><p><em>Владимир Ижмуков · автор системы роста Instagram через короткие ролики</em></p>
+<div class="gf-botcta" data-gf-botcta="top"><a class="cta-btn" href="https://t.me/izhmukov777_bot?start=grafik" data-gf-place="top">Забрать план первой недели: 10 рилсов по дням →</a><span class="gf-botcta-cap">Гайд в Telegram-боте, бесплатно</span></div><p>Чтобы записать голосовое в Телеграм, нажмите и удерживайте значок микрофона справа от поля ввода, говорите и отпустите палец, сообщение уйдёт. Чтобы не держать кнопку, во время записи проведите пальцем вверх: запись закрепится, и руки освободятся. В закреплённом режиме, по FAQ Telegram, запись можно поставить на паузу и продолжить, обрезать начало или конец, а в личном чате сделать сообщение одноразовым.</p>
+<p>Ниже по шагам каждый режим, таблица функций записи и мои правила для голосовых, которые дослушивают.</p>
+<h2 id="sec-0">Как записать голосовое сообщение в Telegram</h2>
+<p>Голосовое сообщение в Telegram записывается кнопкой микрофона в поле ввода. Порядок по FAQ Telegram:</p>
+<ol><li>Откройте чат.</li><li>В мобильном приложении справа от поля ввода найдите значок микрофона. Если там значок камеры, нажмите его один раз: кнопка переключится на микрофон.</li><li>Нажмите и удерживайте микрофон.</li><li>Говорите, не отпуская палец.</li><li>Отпустите палец, чтобы отправить.</li></ol>
+<p>Одно нажатие на значок переключает режим между голосовым и круглым видеосообщением. Если вместо микрофона стоит камера, вы в режиме кружка. Про кружки есть отдельная статья: <a href="/guides/kruzhok-telegram/">кружок в Телеграм</a>.</p>
+<h2 id="sec-1">Как записать голосовое без удержания кнопки</h2><div class="gf-botcta" data-gf-botcta="mid"><a class="cta-btn" href="https://t.me/izhmukov777_bot?start=grafik" data-gf-place="mid">Забрать план первой недели: 10 рилсов по дням →</a><span class="gf-botcta-cap">Гайд в Telegram-боте, бесплатно</span></div>
+<p>Закреплённая запись это режим, в котором Telegram продолжает записывать голос после того, как вы убрали палец. Чтобы включить его, по FAQ Telegram, во время записи проведите пальцем вверх.</p>
+<ol><li>Нажмите и удерживайте микрофон.</li><li>Не отпуская, проведите пальцем вверх, чтобы закрепить запись.</li><li>Отпустите палец, запись продолжится.</li><li>Когда закончите, нажмите кнопку отправки.</li></ol>
+<p>В закреплённом режиме отправку вы подтверждаете сами, и он открывает остальные функции: паузу, обрезку, одноразовую отправку.</p>
+<h2 id="sec-2">Как поставить голосовое на паузу</h2>
+<p>Запись голосового в Telegram ставится на паузу без отправки. Блог Telegram описывает это так: во время записи голосового или видеосообщения можно поставить запись на паузу и продолжить позже, вместо того чтобы отправлять несколько сообщений.</p>
+<ol><li>Закрепите запись свайпом вверх.</li><li>Нажмите кнопку паузы.</li><li>Чтобы продолжить, снова нажмите значок микрофона.</li><li>Отправьте, когда закончите.</li></ol>
+<p>Так удобно записывать сообщение кусками: сказали мысль, подумали, договорили. Получатель получит одно голосовое.</p>
+<h2 id="sec-3">Как обрезать голосовое перед отправкой</h2>
+<p>Начало и конец голосового в Telegram обрезаются до отправки. Блог Telegram пишет: после записи можно сдвинуть точки начала и конца и оставить нужный фрагмент, переписывать с нуля не нужно. Функция появляется, когда вы закрепили запись свайпом вверх.</p>
+<ol><li>Закрепите запись и запишите сообщение.</li><li>Остановите запись паузой.</li><li>Сдвиньте края дорожки, чтобы убрать лишнее в начале и в конце.</li><li>Чтобы дописать ещё кусок, снова нажмите микрофон.</li><li>Отправьте.</li></ol>
+<p>Блог Telegram описывает обрезку через точки начала и конца и дозапись продолжения. Если ошибка попала в конец записи, я ставлю паузу, сдвигаю конец дорожки и договариваю заново.</p>
+<h2 id="sec-4">Как отправить голосовое, которое слушают один раз</h2>
+<p>Одноразовое голосовое удаляется после прослушивания и доступно в личном чате с собеседником: по документации Telegram самоуничтожение голосового работает только в личных чатах. FAQ Telegram: голосовые и видеосообщения можно отправить в режиме просмотра один раз, для этого закрепите запись свайпом вверх и нажмите значок одноразового просмотра перед отправкой.</p>
+<p>Блог Telegram при запуске написал, что такое сообщение проигрывается один раз и затем удаляется автоматически. Я использую его для того, что не должно оставаться в чате: адрес, личная просьба, черновая мысль.</p>
+<h2 id="sec-5">Функции записи голосовых в Telegram</h2>
+<p>Обычная запись отправляется, когда вы отпускаете микрофон. Закреплённая ждёт вашей кнопки отправки и даёт паузу, обрезку и одноразовый режим.</p>
+<table class="gp-table"><thead><tr><th>Что нужно</th><th>Как сделать</th><th>Что требуется</th></tr></thead><tbody><tr><td>Записать коротко</td><td>Удерживать микрофон и отпустить.</td><td>Подписка не требуется.</td></tr><tr><td>Записать без удержания</td><td>Свайп вверх во время записи.</td><td>Подписка не требуется.</td></tr><tr><td>Пауза и продолжение</td><td>Закрепить, пауза, снова микрофон.</td><td>Закреплённая запись.</td></tr><tr><td>Обрезать начало и конец</td><td>Закрепить, остановить, сдвинуть края.</td><td>Закреплённая запись.</td></tr><tr><td>Одноразовое</td><td>Закрепить, значок одноразового просмотра.</td><td>Личный чат и закреплённая запись.</td></tr><tr><td>Расшифровать в текст</td><td>Значок «→A» у полученного голосового.</td><td>Бесплатная недельная квота, Premium или супергруппа с нужным уровнем бустов.</td></tr></tbody></table>
+<p>Как читать голосовые текстом, я разобрал в статье <a href="/guides/kak-perevesti-golosovoe-v-tekst-telegram/">как перевести голосовое в текст в Телеграм</a>.</p>
+<h2 id="sec-6">Почему голосовое не записывается</h2>
+<p>Если Telegram снимает видео, коснитесь значка камеры, чтобы вернуть микрофон. Если запись звука не начинается, проверьте доступ приложения к микрофону.</p>
+<table class="gp-table"><thead><tr><th>Что происходит</th><th>Причина</th><th>Что сделать</th></tr></thead><tbody><tr><td>Запись сразу уходит</td><td>В обычном режиме голосовое отправляется, когда палец отпущен.</td><td>Закрепить запись свайпом вверх.</td></tr><tr><td>Вместо записи звука снимается видео</td><td>Включён режим кружка.</td><td>Нажать значок один раз, чтобы вернуть микрофон.</td></tr><tr><td>Запись не начинается</td><td>Возможно, у Telegram нет доступа к микрофону.</td><td>Проверить разрешение в настройках телефона.</td></tr><tr><td>Нельзя отправить голосовое человеку</td><td>Возможно, получатель с Premium ограничил, кто может присылать ему голосовые.</td><td>Написать текстом.</td></tr></tbody></table>
+<p>Про последнюю строку: FAQ Telegram Premium называет «настройки конфиденциальности голосовых сообщений» в списке функций подписки. Если получатель ограничил голосовые, отправить ему голосовое не получится.</p>
+<h2 id="sec-7">Как я записываю голосовые, которые дослушивают</h2>
+<p>В первой фразе голосового я называю решение или просьбу, а детали объясняю потом. Это то же правило, что я использую в коротких роликах.</p>
+<ul><li><b>Главное в первой фразе.</b> В «Да, переносим на четверг, потому что…» человек сразу узнаёт решение. В «Слушай, тут такое дело…» ему приходится ждать.</li><li><b>Одна мысль на голосовое.</b> Две темы лучше записать двумя сообщениями.</li><li><b>Пауза вместо перезаписи.</b> Нужно подумать, поставьте паузу и продолжите.</li><li><b>Обрезка хвоста.</b> Лишние «ну вот, как-то так» в конце режутся до отправки.</li></ul>
+<p>Голосовую заметку можно использовать как черновик сценария: запишите идею в «Избранное» и расшифруйте её. Про «Избранное» есть статья <a href="/guides/izbrannoe-telegram/">избранное в Телеграм</a>.</p>
+<h2 id="sec-8">Частые вопросы</h2>
+<h3>Как записать длинное голосовое в Телеграм?</h3>
+<p>Чтобы записать длинное голосовое в Telegram без удержания кнопки, закрепите запись свайпом вверх. Если нужен перерыв, поставьте паузу и продолжите.</p>
+<h3>Можно ли прослушать голосовое перед отправкой?</h3>
+<p>Да. В закреплённом режиме запись можно остановить, прослушать и обрезать до отправки.</p>
+<h3>Как сделать голосовое, которое исчезнет?</h3>
+<p>В личном чате закрепите запись и перед отправкой нажмите значок одноразового просмотра. Сообщение удалится после прослушивания.</p>
+<h3>Чем голосовое отличается от кружка?</h3>
+<p>Голосовое передаёт только звук. Кружок это короткое видеосообщение круглой формы. Режим переключается одним нажатием на значок в поле ввода.</p>
+<h3>Как переслать голосовое?</h3>
+<p>Если в меню голосового доступна команда «Переслать», выберите её и укажите чат. Из секретных чатов пересылка запрещена. Как пересылать без имени автора, я разобрал в статье <a href="/guides/kak-sdelat-repost-v-telegram/">как сделать репост в Телеграм</a>.</p>
+<h2 id="sec-9">Что делать дальше</h2>
+<p>Голосовую заметку можно превратить в сценарий ролика и записать его той же живой речью, только в кадре. Посмотрите, <a href="/guides/kak-snimat-rilsy/">как снимать рилсы</a>, и запишите первый ролик тем же голосом, которым записываете голосовые.</p>
+<p>План первой недели, 10 рилсов по дням, лежит в <a href="https://t.me/izhmukov777_bot?start=grafik" target="_blank" rel="noopener">Telegram-боте</a>.</p>
+<p>Моя система роста блога через короткие ролики и тарифы описаны на странице <a href="https://vladimir-izhmukov.ru/tarify/?utm_source=baza&amp;utm_medium=article&amp;utm_campaign=kak-zapisat-golosovoe-v-telegram" target="_blank" rel="noopener">Рилс-Магнит</a>.</p>
+<h2 id="sec-10">Источники</h2>
+<ul><li><a href="https://telegram.org/faq" target="_blank" rel="noopener">FAQ Telegram: голосовые и видеосообщения</a>.</li><li><a href="https://telegram.org/blog/new-saved-messages-and-9-more" target="_blank" rel="noopener">Блог Telegram: пауза при записи и одноразовые голосовые</a>.</li><li><a href="https://telegram.org/blog/direct-to-channel-trim-voice-and-more" target="_blank" rel="noopener">Блог Telegram: обрезка голосовых сообщений</a>.</li><li><a href="https://telegram.org/faq_premium" target="_blank" rel="noopener">FAQ Telegram Premium</a>.</li><li><a href="https://t.me/s/TelegramTips/116" target="_blank" rel="noopener">Telegram Tips: закрепление записи</a>.</li><li><a href="https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1input_message_voice_note.html" target="_blank" rel="noopener">Документация TDLib: голосовое сообщение и самоуничтожение</a>.</li></ul>
+<p>Проверено 2 декабря 2026 года по FAQ и блогу Telegram.</p></div><div class="m-cta"><div class="cta-brand"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a></div><div class="ttl">Забирай материалы в боте</div><div class="sub">Статья прочитана. Дальше самое полезное я отдаю в боте: промпты, гайды и разборы, по которым можно работать сразу.</div><a class="btn" href="https://t.me/izhmukov777_bot?start=grafik" data-gf-place="end">Забрать план первой недели: 10 рилсов по дням →</a><div class="m-cta-cap">Гайд в Telegram-боте, бесплатно</div></div><section class="gp-related"><h2>Читайте дальше</h2><div class="gp-related-grid"><a class="gp-related-card" href="/guides/kak-perevesti-golosovoe-v-tekst-telegram/"><span class="rc-cover"><img src="/covers/kak-perevesti-golosovoe-v-tekst-telegram.webp?v=df78b664c7" alt="Как перевести голосовое в текст в Телеграм: бесплатно, с Premium и в группах, на Android и iPhone, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как перевести голосовое в текст в Телеграм: бесплатно, с Premium и в группах, на Android и iPhone, 2026</span><span class="rc-desc">Как перевести голосовое сообщение в текст в Телеграм: значок расшифровки «→A», как…</span></a><a class="gp-related-card" href="/guides/kak-sdelat-repost-v-telegram/"><span class="rc-cover"><img src="/covers/kak-sdelat-repost-v-telegram.webp?v=783c6ebde5" alt="Как сделать репост в Телеграм: переслать сообщение, без имени автора, пост канала в историю и репост истории, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как сделать репост в Телеграм: переслать сообщение, без имени автора, пост канала в историю и репост истории, 2026</span><span class="rc-desc">Как сделать репост в Телеграм: переслать сообщение или пост в чат и канал, скрыть имя…</span></a><a class="gp-related-card" href="/guides/kak-otklyuchit-uvedomleniya-v-telegram/"><span class="rc-cover"><img src="/covers/kak-otklyuchit-uvedomleniya-v-telegram.webp?v=178ecad25e" alt="Как отключить уведомления в Телеграм на Android: для одного чата, для групп и каналов, на время, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как отключить уведомления в Телеграм на Android: для одного чата, для групп и каналов, на время, 2026</span><span class="rc-desc">Как выключить уведомления в Telegram для Android: для одного чата, канала или группы…</span></a><a class="gp-related-card" href="/guides/kak-pomenyat-temu-v-telegram/"><span class="rc-cover"><img src="/covers/kak-pomenyat-temu-v-telegram.webp?v=6cc65388af" alt="Как поменять тему в Телеграм на Android: цветовая тема, тёмная тема ночью, обои и тема одного чата, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как поменять тему в Телеграм на Android: цветовая тема, тёмная тема ночью, обои и тема одного чата, 2026</span><span class="rc-desc">Как поменять тему в Telegram для Android: цветовая тема в «Настройках чатов», тёмная…</span></a></div></section></div><div class="m-footer"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><div class="m-foot-cols"><div class="col"><div class="h">Разделы</div><a href="/instagram/">Instagram и рост</a><a href="/neyroseti/">Нейросети для контента</a><a href="/kontent/">Контент и воронки</a></div><div class="col"><div class="h">Проект</div><a href="/library/">Все гайды</a><a href="/about/">О проекте</a></div><div class="col"><div class="h">Документы</div><a href="https://blog.vladimir-izhmukov.ru/policy/" target="_blank" rel="noopener">Политика</a></div></div><div class="m-foot-bottom">© 2026 ВЛАДИМИР ИЖМУКОВ<br>Владимир Ижмуков</div></div></div></div></div></div>
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" fill="#0A0A0A"></rect>
+      <rect x="30" y="30" width="40" height="40" fill="#D4FF00"></rect>
+    </svg>
+  </template>
+
+
+
+<script src="/gf-light.js?v=00d49c0070" defer data-gf-light></script>
+</body></html>

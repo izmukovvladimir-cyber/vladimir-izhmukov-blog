@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Как сделать стрим в Телеграм: трансляция в канале, видеочат в группе, кто ведёт эфир в историях, OBS, запись и анонс, 2026 — Владимир Ижмуков</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gf-styles.css?v=26130666a3">
+  <script>try{if(localStorage.getItem("gfTheme")==="dark")document.documentElement.classList.add("theme-dark");}catch(e){}</script>
+<style>
+  html, body { margin:0; background:var(--bg-light,#FAF7F2); }
+</style>
+<meta name="description" content="Как сделать стрим в Телеграм: где кнопка «Трансляция» в канале и «Видеочат» в группе, как вести эфир с телефона и через OBS по RTMP-ключу, кто может вести эфир в историях, запланировать эфир и сохранить запись. Сверено с официальным FAQ и блогом Telegram 7 декабря 2026.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://blog.vladimir-izhmukov.ru/guides/kak-sdelat-strim-v-telegram/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Владимир Ижмуков">
+<meta property="og:title" content="Как сделать стрим в Телеграм: трансляция в канале, видеочат в группе, кто ведёт эфир в историях, OBS, запись и анонс, 2026">
+<meta property="og:description" content="Как сделать стрим в Телеграм: где кнопка «Трансляция» в канале и «Видеочат» в группе, как вести эфир с телефона и через OBS по RTMP-ключу, кто может вести эфир в историях, запланировать эфир и сохранить запись. Сверено с официальным FAQ и блогом Telegram 7 декабря 2026.">
+<meta property="og:url" content="https://blog.vladimir-izhmukov.ru/guides/kak-sdelat-strim-v-telegram/">
+<meta property="og:image" content="https://blog.vladimir-izhmukov.ru/covers/kak-sdelat-strim-v-telegram.webp?v=4913ec1e7a">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Как сделать стрим в Телеграм: трансляция в канале, видеочат в группе, кто ведёт эфир в историях, OBS, запись и анонс, 2026">
+<meta property="og:locale" content="ru_RU">
+<meta property="article:published_time" content="2026-12-07T08:00:00Z">
+<meta property="article:modified_time" content="2026-12-07T08:00:00Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как сделать стрим в Телеграм: трансляция в канале, видеочат в группе, кто ведёт эфир в историях, OBS, запись и анонс, 2026">
+<meta name="twitter:description" content="Как сделать стрим в Телеграм: где кнопка «Трансляция» в канале и «Видеочат» в группе, как вести эфир с телефона и через OBS по RTMP-ключу, кто может вести эфир в историях, запланировать эфир и сохранить запись. Сверено с официальным FAQ и блогом Telegram 7 декабря 2026.">
+<meta name="twitter:image" content="https://blog.vladimir-izhmukov.ru/covers/kak-sdelat-strim-v-telegram.webp?v=4913ec1e7a">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/markdown" href="/guides/kak-sdelat-strim-v-telegram.md">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://blog.vladimir-izhmukov.ru/#organization",
+      "name": "Владимир Ижмуков",
+      "url": "https://vladimir-izhmukov.ru",
+      "logo": "https://blog.vladimir-izhmukov.ru/images/logo-vladimir.png",
+      "sameAs": [
+        "https://t.me/izhmukov_777",
+        "https://vladimir-izhmukov.ru"
+      ]
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-sdelat-strim-v-telegram/#article",
+      "headline": "Как сделать стрим в Телеграм: трансляция в канале, видеочат в группе, кто ведёт эфир в историях, OBS, запись и анонс, 2026",
+      "description": "Как сделать стрим в Телеграм: где кнопка «Трансляция» в канале и «Видеочат» в группе, как вести эфир с телефона и через OBS по RTMP-ключу, кто может вести эфир в историях, запланировать эфир и сохранить запись. Сверено с официальным FAQ и блогом Telegram 7 декабря 2026.",
+      "datePublished": "2026-12-07T08:00:00Z",
+      "dateModified": "2026-12-07T08:00:00Z",
+      "inLanguage": "ru",
+      "keywords": "telegram",
+      "author": {
+        "@type": "Person",
+        "name": "Владимир Ижмуков",
+        "url": "https://t.me/izhmukov_777"
+      },
+      "publisher": {
+        "@id": "https://blog.vladimir-izhmukov.ru/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-sdelat-strim-v-telegram/"
+      },
+      "url": "https://blog.vladimir-izhmukov.ru/guides/kak-sdelat-strim-v-telegram/",
+      "image": "https://blog.vladimir-izhmukov.ru/covers/kak-sdelat-strim-v-telegram.webp",
+      "articleSection": "Claude Code",
+      "articleBody": "Как сделать стрим в Телеграм Владимир Ижмуков · автор системы роста Instagram через короткие ролики Чтобы сделать стрим в Телеграм-канале, откройте профиль канала, где у вас есть право управлять трансляциями, и нажмите «Трансляция». В группе та же кнопка называется «Видеочат». Транслировать можно видео с камеры или изображение экрана, а внешние программы вроде OBS подключаются через кнопку «Начать с помощью». Ниже разберу три вида эфира в Telegram (трансляция в канале, видеочат в группе и трансляция в историях), запуск с телефона и через OBS, эфир по расписанию, запись и чек-лист подготовки, чтобы после трансляции в канале остался материал. Какие бывают стримы в Телеграм Стрим в Телеграм это прямая видеотрансляция, которую зрители смотрят в реальном времени внутри приложения. Для эфира в канале запустите трансляцию, для разговора с участниками группы видеочат, для личного эфира трансляцию в историях. Эти три сценария описывает FAQ Telegram: | Вид эфира | Где запускается | Кто может запустить | Зрители | |---|---|---|---| | Трансляция (Live Stream). | Профиль канала, кнопка «Трансляция». | Администратор этого канала с правом управлять трансляциями. | Без ограничения числа зрителей. | | Видеочат (Video Chat). | Профиль группы, кнопка «Видеочат». | Администратор с правом управлять видеочатами. | Тысячи участников и неограниченное число слушателей. | | Трансляция в историях (Live Story). | Истории личного аккаунта, группы или канала. | Любой пользователь; от имени группы или канала администратор с правом публиковать истории, если истории открыты бустами. | Личный эфир: все, контакты, близкие друзья или выбранные пользователи; у эфира от имени канала выбор аудитории не применяется. | Групповой звонок в этот список не входит: по FAQ Telegram в него помещается до 200 участников, поэтому для эфира на большую аудиторию он не подойдёт. Как сделать стрим в телеграм-канале с телефона Трансляция в канале запускается из профиля канала кнопкой «Трансляция», для этого нужно право управлять трансляциями именно в этом канале. По FAQ Telegram эфир можно вести прямо с телефона. Порядок такой: 1. Откройте профиль канала, где у вас есть это право. 2. Нажмите «Трансляция» и начните эфир. 3. Включите камеру или демонстрацию экрана: по блогу Telegram транслировать можно и то, и другое. В обычном эфире с телефона зрители могут поднять руку и выйти в эфир, если администратор даст им слово. Так удобно подключать гостя или отвечать на вопросы голосом. Как запустить видеочат в группе Видеочат в Телеграм это эфир внутри группы, к которому участники могут подключиться, пока он идёт: FAQ Telegram сравнивает его с виртуальным офисом. Запускает видеочат администратор с правом управлять видеочатами, кнопкой «Видеочат» в профиле группы: 1. Откройте группу, где у вас есть право управлять видеочатами, и перейдите в её профиль. 2. Нажмите «Видеочат» и начните эфир. 3. Включите камеру или демонстрацию экрана, если нужно показать презентацию: по блогу Telegram камеру и экран можно включить и одновременно. По FAQ Telegram в видеочате могут быть тысячи участников и неограниченное число слушателей. Комментарии и реакции прямо на экране звонка доступны в группах, где меньше 1 000 участников. Администратор может запланировать видеочат, записать его и разрешить слушателям поднимать руку. Как вести стрим в Телеграм через OBS Чтобы вывести эфир из OBS Studio в Telegram, при создании трансляции выберите «Начать с помощью» и скопируйте в OBS адрес RTMP-сервера и ключ потока. OBS Studio это бесплатная программа с открытым кодом для записи и трансляций на Windows, Mac и Linux. RTMP это протокол, по которому OBS передаёт видео и звук в Telegram. По блогу Telegram RTMP-трансляции доступны во всех приложениях Telegram. Порядок: 1. В Telegram создайте трансляцию в канале или видеочат в группе. 2. Нажмите «Начать с помощью». Telegram покажет адрес сервера и ключ трансляции. 3. В OBS откройте настройки, раздел «Трансляция» (Stream), и выберите собственный сервер (Custom). 4. Вставьте адрес сервера в поле сервера, а ключ в поле ключа потока. 5. Чтобы зрители видели картинку, добавьте в сцену OBS источник изображения, например окно или камеру, и запустите передачу потока. 6. В Telegram Desktop вернитесь в окно Telegram и нажмите кнопку запуска трансляции (в английском интерфейсе Start Streaming): по подсказке Telegram Desktop эфир для зрителей стартует после этой кнопки. Telegram в анонсе этой функции советует для лучшего качества программное кодирование, x264 в OBS. Адрес и ключ нужны программе, чтобы передавать видео в эфир вашего канала, зрителям они не нужны, поэтому храните ключ как пароль и не показывайте его на экране. Через OBS удобно вести эфиры, где нужно переключаться между окнами, добавлять подписи поверх картинки или использовать зелёный экран, это примеры из блога Telegram. Обычный эфир можно провести и с телефона. Трансляция в историях Телеграм: кто может вести эфир Трансляция в историях это прямой эфир внутри Telegram Stories, который может провести…"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://blog.vladimir-izhmukov.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Гайды",
+          "item": "https://blog.vladimir-izhmukov.ru/library/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Claude Code",
+          "item": "https://blog.vladimir-izhmukov.ru/library/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Как сделать стрим в Телеграм: трансляция в канале, видеочат в группе, кто ведёт эфир в историях, OBS, запись и анонс, 2026",
+          "item": "https://blog.vladimir-izhmukov.ru/guides/kak-sdelat-strim-v-telegram/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-sdelat-strim-v-telegram/#faq",
+      "inLanguage": "ru",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Можно ли сделать стрим в Телеграм с телефона?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Трансляцию в канале и видеочат в группе можно провести с телефона, с камерой или демонстрацией экрана. OBS Studio для сложных эфиров работает на компьютере."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько зрителей может быть на трансляции в Телеграм?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "По FAQ Telegram у трансляции в канале или группе число зрителей не ограничено."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли сделать стрим без канала?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да, через трансляцию в историях: по блогу Telegram её может провести любой пользователь в своих историях."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Куда сохраняется запись трансляции в Телеграм?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "В «Избранное» администратора, который вёл запись. Файл загружается туда сразу после окончания записи или эфира."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Где взять ключ для OBS в Телеграм?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Создайте трансляцию в канале или видеочат в группе и нажмите «Начать с помощью»: Telegram покажет адрес сервера и ключ трансляции."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/scroll-depth.js?v=91fb0fbb3f" data-ym="110633946" defer></script>
+<!-- analytics: Yandex.Metrika 110633946 -->
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(110633946,'init',{defer:true,webvisor:true,clickmap:true,trackLinks:true,accurateTrackBounce:true});</script>
+<script data-gfmr-ref>(function(){var r=document.referrer,s=0;try{var o=JSON.parse(sessionStorage.getItem('gfmr_ref')||'null');if(o){sessionStorage.removeItem('gfmr_ref');var a=Date.now()-o.t;if(o.u===location.pathname&&typeof o.t==='number'&&a>=0&&a<120000){r=typeof o.r==='string'?o.r:'';s=1;}}}catch(e){}ym(110633946,'hit',location.href,(r||s)?{referer:r}:{});})();</script>
+<style id="brand-tokens">:root{--accent:#bff03a;--ink:#16180f;--offwhite:#ffffff;--bg-light:#f6f4ec;--bg-dark:#14150f;--font-display:'Inter Tight',sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-ui:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace;--font-serif:'PT Serif', Georgia, 'Times New Roman', serif}</style>
+</head>
+<body data-content-group="article">
+  <div id="root"><div class="mobile-stage"><div class="phone home theme-light"><div class="gp-m"><div class="gp-header"><div class="gp-head-inner"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><span class="spacer"></span><div class="head-tools"><button class="gp-toggle" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8 5.6 5.6 0 1 0 13.2 9.6z" fill="currentColor"></path></svg></button><button class="m-burger" type="button" aria-label="Меню"><span></span><span></span><span></span></button></div></div></div><div class="m-drawer-scrim"><div class="m-drawer"><div class="m-drawer-head"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><button class="m-drawer-close" type="button">✕</button></div><nav class="m-drawer-nav"><a class="" href="/">Главная</a><a class="cur" href="/library/">Статьи</a><a class="" href="/instagram/">Instagram и рост</a><a class="" href="/neyroseti/">Нейросети для контента</a><a class="" href="/kontent/">Контент и воронки</a><a class="" href="/about/">О проекте</a></nav><div class="m-drawer-group">Сообщество</div><div class="m-drawer-foot"><a class="m-drawer-join" href="https://t.me/izhmukov777_bot?start=statya-blog">Забрать материалы в боте →</a></div></div></div><div class="m-banner"><span class="m-banner-txt">Забирай материалы в боте</span><a class="m-banner-cta" href="https://t.me/izhmukov777_bot?start=statya-blog">Забрать →</a></div><div class="m-content"><div class="m-cover"><img src="/covers/kak-sdelat-strim-v-telegram.webp?v=4913ec1e7a" alt="Как сделать стрим в Телеграм: трансляция в канале, видеочат в группе, кто ведёт эфир в историях, OBS, запись и анонс, 2026" loading="eager"></div><div class="m-bc">Статьи</div><h1 class="m-h1">Как сделать стрим в Телеграм: трансляция в канале, видеочат в группе, кто ведёт эфир в историях, OBS, запись и анонс, 2026</h1><div class="m-copyrow"><button class="gp-copy" type="button" aria-label="Скопировать страницу для агента">⧉ Скопировать страницу</button></div><a class="gp-byline" href="https://t.me/Ai_realshift" target="_blank" rel="noopener" aria-label="Канал «Записки AI-энтузиаста»"><img class="gp-byline-av" src="/images/logo-vladimir.png" alt="" width="40" height="40" loading="lazy"><span class="gp-byline-txt"><span class="gp-byline-ch">AI Realshift</span><span class="gp-byline-au">Владимир Ижмуков</span></span></a><p class="m-desc">Как сделать стрим в Телеграм: где кнопка «Трансляция» в канале и «Видеочат» в группе, как вести эфир с телефона и через OBS по RTMP-ключу, кто может вести эфир в историях, запланировать эфир и сохранить запись. Сверено с официальным FAQ и блогом Telegram 7 декабря 2026.</p><div class="gp-article-body"><p><em>Владимир Ижмуков · автор системы роста Instagram через короткие ролики</em></p>
+<p>Чтобы сделать стрим в Телеграм-канале, откройте профиль канала, где у вас есть право управлять трансляциями, и нажмите «Трансляция». В группе та же кнопка называется «Видеочат». Транслировать можно видео с камеры или изображение экрана, а внешние программы вроде OBS подключаются через кнопку «Начать с помощью».</p><div class="gf-botcta" data-gf-botcta="top"><a class="cta-btn" href="https://t.me/izhmukov777_bot?start=telega" data-gf-place="top">Забрать разбор: канал в Telegram как блог-платформа →</a><span class="gf-botcta-cap">Гайд в Telegram-боте, бесплатно</span></div>
+<p>Ниже разберу три вида эфира в Telegram (трансляция в канале, видеочат в группе и трансляция в историях), запуск с телефона и через OBS, эфир по расписанию, запись и чек-лист подготовки, чтобы после трансляции в канале остался материал.</p>
+<h2 id="sec-0">Какие бывают стримы в Телеграм</h2>
+<p>Стрим в Телеграм это прямая видеотрансляция, которую зрители смотрят в реальном времени внутри приложения. Для эфира в канале запустите трансляцию, для разговора с участниками группы видеочат, для личного эфира трансляцию в историях. Эти три сценария описывает FAQ Telegram:</p>
+<table class="gp-table"><thead><tr><th>Вид эфира</th><th>Где запускается</th><th>Кто может запустить</th><th>Зрители</th></tr></thead><tbody><tr><td>Трансляция (Live Stream).</td><td>Профиль канала, кнопка «Трансляция».</td><td>Администратор этого канала с правом управлять трансляциями.</td><td>Без ограничения числа зрителей.</td></tr><tr><td>Видеочат (Video Chat).</td><td>Профиль группы, кнопка «Видеочат».</td><td>Администратор с правом управлять видеочатами.</td><td>Тысячи участников и неограниченное число слушателей.</td></tr><tr><td>Трансляция в историях (Live Story).</td><td>Истории личного аккаунта, группы или канала.</td><td>Любой пользователь; от имени группы или канала администратор с правом публиковать истории, если истории открыты бустами.</td><td>Личный эфир: все, контакты, близкие друзья или выбранные пользователи; у эфира от имени канала выбор аудитории не применяется.</td></tr></tbody></table>
+<p>Групповой звонок в этот список не входит: по FAQ Telegram в него помещается до 200 участников, поэтому для эфира на большую аудиторию он не подойдёт.</p>
+<h2 id="sec-1">Как сделать стрим в телеграм-канале с телефона</h2><div class="gf-botcta" data-gf-botcta="mid"><a class="cta-btn" href="https://t.me/izhmukov777_bot?start=telega" data-gf-place="mid">Забрать разбор: канал в Telegram как блог-платформа →</a><span class="gf-botcta-cap">Гайд в Telegram-боте, бесплатно</span></div>
+<p>Трансляция в канале запускается из профиля канала кнопкой «Трансляция», для этого нужно право управлять трансляциями именно в этом канале. По FAQ Telegram эфир можно вести прямо с телефона. Порядок такой:</p>
+<ol><li>Откройте профиль канала, где у вас есть это право.</li><li>Нажмите «Трансляция» и начните эфир.</li><li>Включите камеру или демонстрацию экрана: по блогу Telegram транслировать можно и то, и другое.</li></ol>
+<p>В обычном эфире с телефона зрители могут поднять руку и выйти в эфир, если администратор даст им слово. Так удобно подключать гостя или отвечать на вопросы голосом.</p>
+<h2 id="sec-2">Как запустить видеочат в группе</h2>
+<p>Видеочат в Телеграм это эфир внутри группы, к которому участники могут подключиться, пока он идёт: FAQ Telegram сравнивает его с виртуальным офисом. Запускает видеочат администратор с правом управлять видеочатами, кнопкой «Видеочат» в профиле группы:</p>
+<ol><li>Откройте группу, где у вас есть право управлять видеочатами, и перейдите в её профиль.</li><li>Нажмите «Видеочат» и начните эфир.</li><li>Включите камеру или демонстрацию экрана, если нужно показать презентацию: по блогу Telegram камеру и экран можно включить и одновременно.</li></ol>
+<p>По FAQ Telegram в видеочате могут быть тысячи участников и неограниченное число слушателей. Комментарии и реакции прямо на экране звонка доступны в группах, где меньше 1 000 участников. Администратор может запланировать видеочат, записать его и разрешить слушателям поднимать руку.</p>
+<h2 id="sec-3">Как вести стрим в Телеграм через OBS</h2>
+<p>Чтобы вывести эфир из OBS Studio в Telegram, при создании трансляции выберите «Начать с помощью» и скопируйте в OBS адрес RTMP-сервера и ключ потока. OBS Studio это бесплатная программа с открытым кодом для записи и трансляций на Windows, Mac и Linux. RTMP это протокол, по которому OBS передаёт видео и звук в Telegram. По блогу Telegram RTMP-трансляции доступны во всех приложениях Telegram. Порядок:</p>
+<ol><li>В Telegram создайте трансляцию в канале или видеочат в группе.</li><li>Нажмите «Начать с помощью». Telegram покажет адрес сервера и ключ трансляции.</li><li>В OBS откройте настройки, раздел «Трансляция» (Stream), и выберите собственный сервер (Custom).</li><li>Вставьте адрес сервера в поле сервера, а ключ в поле ключа потока.</li><li>Чтобы зрители видели картинку, добавьте в сцену OBS источник изображения, например окно или камеру, и запустите передачу потока.</li><li>В Telegram Desktop вернитесь в окно Telegram и нажмите кнопку запуска трансляции (в английском интерфейсе Start Streaming): по подсказке Telegram Desktop эфир для зрителей стартует после этой кнопки.</li></ol>
+<p>Telegram в анонсе этой функции советует для лучшего качества программное кодирование, x264 в OBS. Адрес и ключ нужны программе, чтобы передавать видео в эфир вашего канала, зрителям они не нужны, поэтому храните ключ как пароль и не показывайте его на экране.</p>
+<p>Через OBS удобно вести эфиры, где нужно переключаться между окнами, добавлять подписи поверх картинки или использовать зелёный экран, это примеры из блога Telegram. Обычный эфир можно провести и с телефона.</p>
+<h2 id="sec-4">Трансляция в историях Телеграм: кто может вести эфир</h2>
+<p>Трансляция в историях это прямой эфир внутри Telegram Stories, который может провести любой пользователь, даже без своего канала. Что известно по блогу Telegram за ноябрь 2025 года:</p>
+<ul><li><b>Кто может вести.</b> Личные аккаунты, а также группы и каналы, которые открыли публикацию историй с помощью бустов.</li><li><b>Кто увидит.</b> У личного эфира настройки доступа такие же, как у обычных историй: все, мои контакты, близкие друзья или выбранные пользователи. Для эфира от имени канала выбор аудитории не применяется.</li><li><b>Комментарии.</b> Зрители пишут комментарии, как в видеочатах, и могут выделить и закрепить сообщение за звёзды Telegram.</li><li><b>Внешние программы.</b> Трансляции в историях поддерживают RTMP-ключи для OBS и XSplit.</li><li><b>Настройки эфира.</b> Чтобы управлять комментариями или назначить цену за комментарий, во время эфира откройте меню и выберите «Настроить трансляцию».</li></ul>
+<p>Трансляция в историях подходит, когда у вас личный аккаунт без канала или когда нужен короткий эфир для своих контактов.</p>
+<h2 id="sec-5">Как показать экран во время стрима</h2>
+<p>В видеочате Telegram откройте меню ⋮ или ⋯ и выберите демонстрацию экрана. По блогу Telegram камеру и экран можно включить одновременно.</p>
+<p>Перед эфиром проверьте, скрыты ли баннеры уведомлений и текст сообщений при демонстрации экрана на вашем устройстве.</p>
+<h2 id="sec-6">Как запланировать стрим в Телеграм</h2>
+<p>Запланированный эфир это трансляция с заранее назначенной датой и временем: после назначения времени вверху чата появляется обратный отсчёт. По блогу Telegram администраторы групп и каналов планируют эфир из профиля группы или канала:</p>
+<ol><li>В профиле канала или группы начните создание эфира и выберите вариант с расписанием (Schedule).</li><li>Укажите дату и время.</li><li>Подписчики увидят в чате обратный отсчёт и смогут включить уведомление о начале.</li></ol>
+<p>Эфир не стартует сам, когда отсчёт дойдёт до нуля: его запускает администратор кнопкой запуска (Start Now).</p>
+<h2 id="sec-7">Как записать стрим в Телеграм</h2>
+<p>Администратор включает запись в меню трансляции канала или видеочата группы, готовый файл приходит в его «Избранное». По блогу и FAQ Telegram:</p>
+<ol><li>Во время трансляции или видеочата откройте меню эфира (⋮ или ⋯).</li><li>Запустите запись и выберите, что записывать: видео с аудио или только аудио.</li><li>Для видео выберите ориентацию итогового файла: вертикальную (Portrait) или горизонтальную (Landscape).</li><li>Закончите запись или эфир. Файл сразу загрузится в «Избранное».</li></ol>
+<p>Пока идёт запись, рядом с названием трансляции горит красная точка, так участники видят, что эфир записывается.</p>
+<p>Запись стоит выложить в канал для опоздавших. Самые сильные фрагменты удобно нарезать на короткие ролики. Как обрезать лишнее и подписать фрагмент, разобрано в статьях <a href="/guides/kak-obrezat-video/">как обрезать видео</a> и <a href="/guides/kak-nalozhit-tekst-na-video/">как наложить текст на видео</a>.</p>
+<h2 id="sec-8">Как анонсировать стрим и включить напоминание</h2>
+<p>Администратор назначает время эфира в Telegram, после этого вверху чата появляется обратный отсчёт, где зритель может включить напоминание о начале. Отдельный пост с темой и временем входит в план подготовки. Ниже пример плана подготовки, интервалы и число пунктов в нём ориентир:</p>
+<ol><li><b>Анонс за день и за час.</b> Пост с темой эфира, временем по Москве и тем, что зритель унесёт с собой.</li><li><b>Запланированный эфир.</b> После назначения времени вверху чата идёт обратный отсчёт, а подписчики могут включить уведомление о начале.</li><li><b>Одна тема на эфир.</b> Тему из анонса вы обещали, её и закрываете первой.</li><li><b>План на листе.</b> Три-пять пунктов, которые вы покажете, и вопрос к зрителям в конце каждого пункта.</li><li><b>Запись и нарезка.</b> Запись в канал для опоздавших, подготовленные заранее короткие фрагменты эфира можно загрузить в Instagram Reels.</li><li><b>Следующий шаг.</b> В конце эфира назовите, где в вашем канале размещена ссылка на следующий шаг.</li></ol>
+<p>Про оформление канала есть статья <a href="/guides/oformlenie-telegram-kanala/">оформление телеграм канала</a>, про источники подписчиков статья <a href="/guides/prodvizhenie-telegram-kanala/">продвижение телеграм канала</a>.</p>
+<h2 id="sec-9">Частые ошибки</h2>
+<ul><li><b>Запускать эфир без прав.</b> Для запуска трансляции в канале или видеочата в группе администратору нужно право управлять эфирами в этом чате, оно включается в разделе «Администраторы».</li><li><b>Показывать ключ трансляции на экране.</b> Ключ из «Начать с помощью» нужен для передачи видео в эфир вашего канала.</li><li><b>Начинать эфир без анонса и расписания.</b> Назначьте время заранее, чтобы в чате шёл обратный отсчёт.</li><li><b>Не включить запись.</b> Чтобы получить файл в «Избранном», включите запись во время эфира.</li><li><b>Путать групповой звонок и эфир.</b> Если ожидаете больше 200 человек, групповой звонок не подойдёт.</li></ul>
+<h2 id="sec-10">Частые вопросы</h2>
+<p>Для эфира в канале или группе нужно право управлять трансляциями в этом чате, а личный эфир без канала доступен в историях.</p>
+<h3>Можно ли сделать стрим в Телеграм с телефона?</h3>
+<p>Да. Трансляцию в канале и видеочат в группе можно провести с телефона, с камерой или демонстрацией экрана. OBS Studio для сложных эфиров работает на компьютере.</p>
+<h3>Сколько зрителей может быть на трансляции в Телеграм?</h3>
+<p>По FAQ Telegram у трансляции в канале или группе число зрителей не ограничено.</p>
+<h3>Можно ли сделать стрим без канала?</h3>
+<p>Да, через трансляцию в историях: по блогу Telegram её может провести любой пользователь в своих историях.</p>
+<h3>Куда сохраняется запись трансляции в Телеграм?</h3>
+<p>В «Избранное» администратора, который вёл запись. Файл загружается туда сразу после окончания записи или эфира.</p>
+<h3>Где взять ключ для OBS в Телеграм?</h3>
+<p>Создайте трансляцию в канале или видеочат в группе и нажмите «Начать с помощью»: Telegram покажет адрес сервера и ключ трансляции.</p>
+<h2 id="sec-11">Что делать дальше</h2>
+<p>Назначьте время первого эфира в своём канале, опубликуйте анонс и включите запись после начала трансляции. После остановки записи файл появится в «Избранном», оттуда его можно переслать в канал, если у вас есть право публиковать сообщения. Как обрезать лишнее, разобрано в статье <a href="/guides/kak-obrezat-video/">как обрезать видео</a>.</p>
+<p>Если хотите вести канал как блог, откройте <a href="https://t.me/izhmukov777_bot?start=telega" target="_blank" rel="noopener">Telegram-бота</a> и отправьте ему кодовое слово ТЕЛЕГА, чтобы запросить разбор «Новый редактор Telegram: канал как блог-платформа». Внутри длинные посты, шаблон поста-лонгрида и схема, как связать канал с ботом и прогревом.</p>
+<p>Как я сам веду канал, видно в моём Telegram-канале <a href="https://t.me/Ai_realshift" target="_blank" rel="noopener">@Ai_realshift</a>.</p>
+<h2 id="sec-12">Источники</h2>
+<ul><li><a href="https://telegram.org/faq#q-what-is-a-live-stream" target="_blank" rel="noopener">Telegram FAQ: звонки, видеочаты и трансляции</a>.</li><li><a href="https://telegram.org/blog/live-streams-forwarding-next-channel/ru?setln=ru" target="_blank" rel="noopener">Telegram: видеотрансляции без ограничений, 2021</a>.</li><li><a href="https://telegram.org/blog/downloads-attachments-streaming/ru?setln=ru" target="_blank" rel="noopener">Telegram: трансляции с помощью других приложений, 2022</a>.</li><li><a href="https://telegram.org/blog/gifts-verification-platform#rtmp-streams-on-android" target="_blank" rel="noopener">Telegram: RTMP-трансляции во всех приложениях, 2024</a>.</li><li><a href="https://telegram.org/blog/live-stories-gift-auctions/ru?setln=ru" target="_blank" rel="noopener">Telegram: трансляции в историях, 2025</a>.</li><li><a href="https://telegram.org/blog/chat-themes-interactive-emoji-read-receipts#record-live-streams-and-video-chats" target="_blank" rel="noopener">Telegram: запись трансляций и видеочатов, 2021</a>.</li><li><a href="https://telegram.org/blog/payments-2-0-scheduled-voice-chats#scheduled-voice-chats" target="_blank" rel="noopener">Telegram: запланированные эфиры, 2021</a>.</li><li><a href="https://telegram.org/blog/group-video-calls" target="_blank" rel="noopener">Telegram: демонстрация экрана в групповых видеозвонках</a>.</li><li><a href="https://obsproject.com/kb/obs-studio-overview" target="_blank" rel="noopener">OBS Studio: обзор настроек, раздел Stream</a>.</li><li><a href="https://obsproject.com/" target="_blank" rel="noopener">OBS Studio: официальный сайт</a>.</li></ul>
+<p>Проверено 7 декабря 2026 года по FAQ и блогу Telegram, документации Telegram API и TDLib, строке интерфейса Telegram Desktop и справке OBS Studio.</p></div><div class="m-cta"><div class="cta-brand"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a></div><div class="ttl">Забирай материалы в боте</div><div class="sub">Статья прочитана. Дальше самое полезное я отдаю в боте: промпты, гайды и разборы, по которым можно работать сразу.</div><a class="btn" href="https://t.me/izhmukov777_bot?start=telega" data-gf-place="end">Забрать разбор: канал в Telegram как блог-платформа →</a><div class="m-cta-cap">Гайд в Telegram-боте, бесплатно</div></div><section class="gp-related"><h2>Читайте дальше</h2><div class="gp-related-grid"><a class="gp-related-card" href="/guides/kak-sdelat-giperssylku-v-telegram/"><span class="rc-cover"><img src="/covers/kak-sdelat-giperssylku-v-telegram.webp?v=d89a6a51b2" alt="Как сделать гиперссылку в Телеграм: ссылка в слове на телефоне и компьютере, Ctrl+K, в посте канала и в боте, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как сделать гиперссылку в Телеграм: ссылка в слове на телефоне и компьютере, Ctrl+K, в посте канала и в боте, 2026</span><span class="rc-desc">Как сделать гиперссылку в Телеграм: выделите слово, выберите в меню форматирования…</span></a><a class="gp-related-card" href="/guides/kak-sdelat-spoyler-v-telegram/"><span class="rc-cover"><img src="/covers/kak-sdelat-spoyler-v-telegram.webp?v=22a11409ed" alt="Как сделать спойлер в Телеграм: скрытый текст на телефоне и компьютере, фото и видео под спойлером, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как сделать спойлер в Телеграм: скрытый текст на телефоне и компьютере, фото и видео под спойлером, 2026</span><span class="rc-desc">Как сделать спойлер в Телеграм: форматирование «Скрытый» для текста на телефоне и…</span></a><a class="gp-related-card" href="/guides/busty-v-telegram/"><span class="rc-cover"><img src="/covers/busty-v-telegram.webp?v=cd2110f4f3" alt="Бусты в Телеграм: что это такое, как получить бусты для канала и группы, уровни и что они дают, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Бусты в Телеграм: что это такое, как получить бусты для канала и группы, уровни и что они дают, 2026</span><span class="rc-desc">Бусты в Телеграм: что это такое простыми словами, кто может забустить канал, как…</span></a><a class="gp-related-card" href="/guides/kak-nayti-cheloveka-v-telegram/"><span class="rc-cover"><img src="/covers/kak-nayti-cheloveka-v-telegram.webp?v=8054f9a8c7" alt="Как найти человека в Телеграм: по нику, по номеру телефона, по имени и по ссылке, почему не находит, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как найти человека в Телеграм: по нику, по номеру телефона, по имени и по ссылке, почему не находит, 2026</span><span class="rc-desc">Как найти человека в Телеграм: поиск по нику (юзернейму) в глобальном поиске, по номеру…</span></a></div></section></div><div class="m-footer"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><div class="m-foot-cols"><div class="col"><div class="h">Разделы</div><a href="/instagram/">Instagram и рост</a><a href="/neyroseti/">Нейросети для контента</a><a href="/kontent/">Контент и воронки</a></div><div class="col"><div class="h">Проект</div><a href="/library/">Все гайды</a><a href="/about/">О проекте</a></div><div class="col"><div class="h">Документы</div><a href="https://blog.vladimir-izhmukov.ru/policy/" target="_blank" rel="noopener">Политика</a></div></div><div class="m-foot-bottom">© 2026 ВЛАДИМИР ИЖМУКОВ<br>Владимир Ижмуков</div></div></div></div></div></div>
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" fill="#0A0A0A"></rect>
+      <rect x="30" y="30" width="40" height="40" fill="#D4FF00"></rect>
+    </svg>
+  </template>
+
+
+
+<script src="/gf-light.js?v=00d49c0070" defer data-gf-light></script>
+</body></html>

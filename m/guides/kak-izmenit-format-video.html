@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Как изменить формат видео: MOV в MP4, HEVC в H.264 на компьютере и 16:9 в 9:16 на айфоне, 2026 — Владимир Ижмуков</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/gf-styles.css?v=26130666a3">
+  <script>try{if(localStorage.getItem("gfTheme")==="dark")document.documentElement.classList.add("theme-dark");}catch(e){}</script>
+<style>
+  html, body { margin:0; background:var(--bg-light,#FAF7F2); }
+</style>
+<meta name="description" content="Как изменить формат видео: перевести MOV в MP4 через FFmpeg, HEVC в H.264 через QuickTime на Mac, настроить формат съёмки на iPhone и поменять соотношение сторон на 9:16 в «Фото», CapCut и Clipchamp. Плюс параметры видео для публикации Reels через API Meta. Сверено с документацией 7 декабря 2026.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://blog.vladimir-izhmukov.ru/guides/kak-izmenit-format-video/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Владимир Ижмуков">
+<meta property="og:title" content="Как изменить формат видео: MOV в MP4, HEVC в H.264 на компьютере и 16:9 в 9:16 на айфоне, 2026">
+<meta property="og:description" content="Как изменить формат видео: перевести MOV в MP4 через FFmpeg, HEVC в H.264 через QuickTime на Mac, настроить формат съёмки на iPhone и поменять соотношение сторон на 9:16 в «Фото», CapCut и Clipchamp. Плюс параметры видео для публикации Reels через API Meta. Сверено с документацией 7 декабря 2026.">
+<meta property="og:url" content="https://blog.vladimir-izhmukov.ru/guides/kak-izmenit-format-video/">
+<meta property="og:image" content="https://blog.vladimir-izhmukov.ru/covers/kak-izmenit-format-video.webp?v=ee6a645609">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Как изменить формат видео: MOV в MP4, HEVC в H.264 на компьютере и 16:9 в 9:16 на айфоне, 2026">
+<meta property="og:locale" content="ru_RU">
+<meta property="article:published_time" content="2026-12-07T08:00:00Z">
+<meta property="article:modified_time" content="2026-12-07T08:00:00Z">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Как изменить формат видео: MOV в MP4, HEVC в H.264 на компьютере и 16:9 в 9:16 на айфоне, 2026">
+<meta name="twitter:description" content="Как изменить формат видео: перевести MOV в MP4 через FFmpeg, HEVC в H.264 через QuickTime на Mac, настроить формат съёмки на iPhone и поменять соотношение сторон на 9:16 в «Фото», CapCut и Clipchamp. Плюс параметры видео для публикации Reels через API Meta. Сверено с документацией 7 декабря 2026.">
+<meta name="twitter:image" content="https://blog.vladimir-izhmukov.ru/covers/kak-izmenit-format-video.webp?v=ee6a645609">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/markdown" href="/guides/kak-izmenit-format-video.md">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://blog.vladimir-izhmukov.ru/#organization",
+      "name": "Владимир Ижмуков",
+      "url": "https://vladimir-izhmukov.ru",
+      "logo": "https://blog.vladimir-izhmukov.ru/images/logo-vladimir.png",
+      "sameAs": [
+        "https://t.me/izhmukov_777",
+        "https://vladimir-izhmukov.ru"
+      ]
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-izmenit-format-video/#article",
+      "headline": "Как изменить формат видео: MOV в MP4, HEVC в H.264 на компьютере и 16:9 в 9:16 на айфоне, 2026",
+      "description": "Как изменить формат видео: перевести MOV в MP4 через FFmpeg, HEVC в H.264 через QuickTime на Mac, настроить формат съёмки на iPhone и поменять соотношение сторон на 9:16 в «Фото», CapCut и Clipchamp. Плюс параметры видео для публикации Reels через API Meta. Сверено с документацией 7 декабря 2026.",
+      "datePublished": "2026-12-07T08:00:00Z",
+      "dateModified": "2026-12-07T08:00:00Z",
+      "inLanguage": "ru",
+      "keywords": "video",
+      "author": {
+        "@type": "Person",
+        "name": "Владимир Ижмуков",
+        "url": "https://t.me/izhmukov_777"
+      },
+      "publisher": {
+        "@id": "https://blog.vladimir-izhmukov.ru/#organization"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-izmenit-format-video/"
+      },
+      "url": "https://blog.vladimir-izhmukov.ru/guides/kak-izmenit-format-video/",
+      "image": "https://blog.vladimir-izhmukov.ru/covers/kak-izmenit-format-video.webp",
+      "articleSection": "Claude Code",
+      "articleBody": "Как изменить формат видео Владимир Ижмуков · автор системы роста Instagram через короткие ролики Чтобы изменить формат видео, выберите, что меняете: контейнер, кодек или соотношение сторон. Видео из MOV в MP4 без пересжатия переносят командой FFmpeg ffmpeg -i video.mov -c copy video.mp4, если дорожки совместимы с MP4, а HEVC в H.264 переводят экспортом с выбором H.264, на Mac это QuickTime Player, пункт «Файл» «Экспортировать как». Горизонтальное 16:9 в вертикальное 9:16 на iPhone делают обрезкой в «Фото» с готовым вариантом «9:16», на компьютере в CapCut или Clipchamp. Ниже разберу, из чего состоит формат видео, как изменить его на iPhone и на компьютере, какие команды FFmpeg меняют формат, как сделать вертикальное видео из горизонтального и какие параметры видео для Reels указывает Meta. Что такое формат видео В этом руководстве разобраны три задачи смены формата видео: сменить контейнер, кодек или соотношение сторон. Контейнер это файл, в котором лежат дорожки видео и звука (MP4, MOV), кодек задаёт способ кодирования видеопотока, который хранит контейнер (H.264, HEVC), соотношение сторон это отношение ширины кадра к высоте. | Свойство | Что это | Примеры | |---|---|---| | Контейнер видеофайла. | Файл, который хранит дорожки видео и звука, расширение обычно подсказывает контейнер. | Например MP4, MOV, MKV, WebM или AVI. | | Кодек сжатия видео. | Способ кодирования видеопотока, который лежит в контейнере. | Например H.264, HEVC, он же H.265, AV1 или VP9. | | Соотношение сторон кадра. | Отношение ширины кадра к высоте. | Например 16:9 для горизонтального видео, 9:16 для вертикального и 1:1 для квадрата. | Один и тот же контейнер может хранить разные кодеки. Документация VLC показывает это на примере: два файла MP4 с одинаковым расширением сжаты разными кодеками видео и звука. Как изменить формат видео на айфоне Чтобы обычные новые видео на iPhone записывались в H.264, откройте «Настройки» «Камера» «Форматы» и выберите «Наиболее совместимый». По шагам: 1. Откройте «Настройки» и выберите «Камера». 2. Нажмите «Форматы». 3. Выберите «Наиболее совместимый», чтобы новые видео записывались в H.264, или «Высокоэффективный», чтобы вернуться к HEVC. По справке Apple HEVC и HEIF сжимают лучше, чем H.264 и JPEG, поэтому файлы занимают меньше места при том же визуальном качестве. Настройка действует только на новые видео, уже снятые ролики останутся в прежнем формате. Если вы отправляете видео через AirDrop, «Сообщения» или почту на устройство, которое не поддерживает HEVC, iPhone может сам передать его в более совместимом формате, например H.264. Для переноса на компьютер по кабелю в справке Apple есть отдельная настройка: «Настройки» «Приложения» «Фото», пункт «Переносить оригиналы». Как изменить формат видео на компьютере Чтобы перевести видео из MOV в MP4 на компьютере, выполните в FFmpeg команду ffmpeg -i video.mov -c copy video.mp4: она без пересжатия переносит в MP4 автоматически выбранные дорожки (обычно одну видео и одну звуковую), если они совместимы с MP4. Для перевода HEVC в H.264 на Mac подходит QuickTime Player, на Windows, Mac и Linux программа HandBrake, которая кодирует видео в H.264. QuickTime Player на Mac По справке Apple видео в HEVC переводится в H.264 так, результат сохраняется файлом .mov: 1. Откройте видео в QuickTime Player. 2. Нажмите «Файл» «Экспортировать как». 3. Выберите разрешение. Для 4K и 1080p во всплывающем меню смените «Меньший размер файла (HEVC)» на «Более высокая совместимость (H.264)», для 720p и 480p QuickTime сам использует H.264. 4. Нажмите «Сохранить». Если вместо меню виден флажок рядом с HEVC, снимите его перед сохранением. FFmpeg на Windows, Mac и Linux FFmpeg это бесплатная программа для командной строки, готовые сборки которой есть для Windows, macOS и Linux. По документации FFmpeg формат выходного файла определяется по расширению, которое вы указали. Две команды для двух задач, MP4 с перекодированием и MP4 с копированием дорожек: - ffmpeg -i video.mov video.mp4 - ffmpeg -i video.mov -c copy video.mp4 1. Первая команда пересжимает видео и звук и сохраняет результат в MP4. Перекодирование занимает время и может снизить качество. 2. Вторая команда с ключом -c copy переупаковывает видео в другой контейнер без пересжатия. По документации FFmpeg это быстро и без потери качества, но способ срабатывает не всегда: например, если новому контейнеру не хватает данных из исходного файла. HandBrake и VLC HandBrake это бесплатный конвертер видео с открытым кодом для Windows, Mac и Linux. По странице возможностей HandBrake сохраняет видео в контейнеры MP4, MKV и WebM и кодирует в H.264, H.265, AV1, VP9 и другие кодеки. VLC это кроссплатформенный видеоплеер для Windows, macOS и Linux, который тоже умеет перекодировать. Документация VLC приводит пример перекодирования из командной строки с сохранением в контейнер MKV. | Программа | Чем удобна | Где работает | |---|---|---| | QuickTime Player. | Экспорт из HEVC в H.264 через «Файл» «Экспортировать как». | На macOS. | | FFmpeg. | Меняет…"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://blog.vladimir-izhmukov.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Гайды",
+          "item": "https://blog.vladimir-izhmukov.ru/library/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Claude Code",
+          "item": "https://blog.vladimir-izhmukov.ru/library/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Как изменить формат видео: MOV в MP4, HEVC в H.264 на компьютере и 16:9 в 9:16 на айфоне, 2026",
+          "item": "https://blog.vladimir-izhmukov.ru/guides/kak-izmenit-format-video/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://blog.vladimir-izhmukov.ru/guides/kak-izmenit-format-video/#faq",
+      "inLanguage": "ru",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как перевести видео из MOV в MP4 без потери качества?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Если дорожки MOV совместимы с MP4, выполните в FFmpeg команду ffmpeg -i video.mov -c copy video.mp4: по документации FFmpeg ключ -c copy переупаковывает видео без пересжатия. Если исходник открывается, а MP4 не поддерживает кодек одной из дорожек, эту дорожку перекодируйте, если она нужна в итоговом MP4, или исключите, если не нужна. Перекодирование может снизить качество."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как включить H.264 для новых видео на iPhone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Откройте «Настройки» «Камера» «Форматы» и выберите «Наиболее совместимый». Обычные новые видео будут записываться в H.264, а на поддерживаемых iPhone в том же разделе есть отдельный переключатель Apple ProRes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Как сделать вертикальное видео из горизонтального?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На iPhone откройте видео в «Фото», включите обрезку и выберите «9:16». На компьютере выберите соотношение 9:16 в CapCut или Clipchamp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какой формат видео лучше для Instagram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Для публикации Reels через API Meta указывает MOV или MP4 с кодеком HEVC или H.264 и рекомендует соотношение сторон 9:16."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли изменить формат видео на телефоне без приложений?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "На iPhone можно изменить формат съёмки в настройках камеры и соотношение сторон в «Фото». Для смены контейнера уже снятого файла в статье разобраны программы для компьютера."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script src="/scroll-depth.js?v=91fb0fbb3f" data-ym="110633946" defer></script>
+<!-- analytics: Yandex.Metrika 110633946 -->
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');ym(110633946,'init',{defer:true,webvisor:true,clickmap:true,trackLinks:true,accurateTrackBounce:true});</script>
+<script data-gfmr-ref>(function(){var r=document.referrer,s=0;try{var o=JSON.parse(sessionStorage.getItem('gfmr_ref')||'null');if(o){sessionStorage.removeItem('gfmr_ref');var a=Date.now()-o.t;if(o.u===location.pathname&&typeof o.t==='number'&&a>=0&&a<120000){r=typeof o.r==='string'?o.r:'';s=1;}}}catch(e){}ym(110633946,'hit',location.href,(r||s)?{referer:r}:{});})();</script>
+<style id="brand-tokens">:root{--accent:#bff03a;--ink:#16180f;--offwhite:#ffffff;--bg-light:#f6f4ec;--bg-dark:#14150f;--font-display:'Inter Tight',sans-serif;--font-body:'Inter',system-ui,sans-serif;--font-ui:'Inter',sans-serif;--font-mono:'JetBrains Mono',monospace;--font-serif:'PT Serif', Georgia, 'Times New Roman', serif}</style>
+</head>
+<body data-content-group="article">
+  <div id="root"><div class="mobile-stage"><div class="phone home theme-light"><div class="gp-m"><div class="gp-header"><div class="gp-head-inner"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><span class="spacer"></span><div class="head-tools"><button class="gp-toggle" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8 5.6 5.6 0 1 0 13.2 9.6z" fill="currentColor"></path></svg></button><button class="m-burger" type="button" aria-label="Меню"><span></span><span></span><span></span></button></div></div></div><div class="m-drawer-scrim"><div class="m-drawer"><div class="m-drawer-head"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><button class="m-drawer-close" type="button">✕</button></div><nav class="m-drawer-nav"><a class="" href="/">Главная</a><a class="cur" href="/library/">Статьи</a><a class="" href="/instagram/">Instagram и рост</a><a class="" href="/neyroseti/">Нейросети для контента</a><a class="" href="/kontent/">Контент и воронки</a><a class="" href="/about/">О проекте</a></nav><div class="m-drawer-group">Сообщество</div><div class="m-drawer-foot"><a class="m-drawer-join" href="https://t.me/izhmukov777_bot?start=statya-blog">Забрать материалы в боте →</a></div></div></div><div class="m-banner"><span class="m-banner-txt">Забирай материалы в боте</span><a class="m-banner-cta" href="https://t.me/izhmukov777_bot?start=statya-blog">Забрать →</a></div><div class="m-content"><div class="m-cover"><img src="/covers/kak-izmenit-format-video.webp?v=ee6a645609" alt="Как изменить формат видео: MOV в MP4, HEVC в H.264 на компьютере и 16:9 в 9:16 на айфоне, 2026" loading="eager"></div><div class="m-bc">Статьи</div><h1 class="m-h1">Как изменить формат видео: MOV в MP4, HEVC в H.264 на компьютере и 16:9 в 9:16 на айфоне, 2026</h1><div class="m-copyrow"><button class="gp-copy" type="button" aria-label="Скопировать страницу для агента">⧉ Скопировать страницу</button></div><a class="gp-byline" href="https://t.me/Ai_realshift" target="_blank" rel="noopener" aria-label="Канал «Записки AI-энтузиаста»"><img class="gp-byline-av" src="/images/logo-vladimir.png" alt="" width="40" height="40" loading="lazy"><span class="gp-byline-txt"><span class="gp-byline-ch">AI Realshift</span><span class="gp-byline-au">Владимир Ижмуков</span></span></a><p class="m-desc">Как изменить формат видео: перевести MOV в MP4 через FFmpeg, HEVC в H.264 через QuickTime на Mac, настроить формат съёмки на iPhone и поменять соотношение сторон на 9:16 в «Фото», CapCut и Clipchamp. Плюс параметры видео для публикации Reels через API Meta. Сверено с документацией 7 декабря 2026.</p><div class="gp-article-body"><p><em>Владимир Ижмуков · автор системы роста Instagram через короткие ролики</em></p>
+<p>Чтобы изменить формат видео, выберите, что меняете: контейнер, кодек или соотношение сторон. Видео из MOV в MP4 без пересжатия переносят командой FFmpeg <code>ffmpeg -i video.mov -c copy video.mp4</code>, если дорожки совместимы с MP4, а HEVC в H.264 переводят экспортом с выбором H.264, на Mac это QuickTime Player, пункт «Файл» &gt; «Экспортировать как». Горизонтальное 16:9 в вертикальное 9:16 на iPhone делают обрезкой в «Фото» с готовым вариантом «9:16», на компьютере в CapCut или Clipchamp.</p><div class="gf-botcta" data-gf-botcta="top"><a class="cta-btn" href="https://t.me/izhmukov777_bot?start=montazh" data-gf-place="top">Запросить разбор: монтаж рилса с ассистентом на своём ноутбуке →</a><span class="gf-botcta-cap">Гайд в Telegram-боте, бесплатно</span></div>
+<p>Ниже разберу, из чего состоит формат видео, как изменить его на iPhone и на компьютере, какие команды FFmpeg меняют формат, как сделать вертикальное видео из горизонтального и какие параметры видео для Reels указывает Meta.</p>
+<h2 id="sec-0">Что такое формат видео</h2>
+<p>В этом руководстве разобраны три задачи смены формата видео: сменить контейнер, кодек или соотношение сторон. Контейнер это файл, в котором лежат дорожки видео и звука (MP4, MOV), кодек задаёт способ кодирования видеопотока, который хранит контейнер (H.264, HEVC), соотношение сторон это отношение ширины кадра к высоте.</p>
+<table class="gp-table"><thead><tr><th>Свойство</th><th>Что это</th><th>Примеры</th></tr></thead><tbody><tr><td>Контейнер видеофайла.</td><td>Файл, который хранит дорожки видео и звука, расширение обычно подсказывает контейнер.</td><td>Например MP4, MOV, MKV, WebM или AVI.</td></tr><tr><td>Кодек сжатия видео.</td><td>Способ кодирования видеопотока, который лежит в контейнере.</td><td>Например H.264, HEVC, он же H.265, AV1 или VP9.</td></tr><tr><td>Соотношение сторон кадра.</td><td>Отношение ширины кадра к высоте.</td><td>Например 16:9 для горизонтального видео, 9:16 для вертикального и 1:1 для квадрата.</td></tr></tbody></table>
+<p>Один и тот же контейнер может хранить разные кодеки. Документация VLC показывает это на примере: два файла MP4 с одинаковым расширением сжаты разными кодеками видео и звука.</p>
+<h2 id="sec-1">Как изменить формат видео на айфоне</h2><div class="gf-botcta" data-gf-botcta="mid"><a class="cta-btn" href="https://t.me/izhmukov777_bot?start=montazh" data-gf-place="mid">Запросить разбор: монтаж рилса с ассистентом на своём ноутбуке →</a><span class="gf-botcta-cap">Гайд в Telegram-боте, бесплатно</span></div>
+<p>Чтобы обычные новые видео на iPhone записывались в H.264, откройте «Настройки» &gt; «Камера» &gt; «Форматы» и выберите «Наиболее совместимый». По шагам:</p>
+<ol><li>Откройте «Настройки» и выберите «Камера».</li><li>Нажмите «Форматы».</li><li>Выберите «Наиболее совместимый», чтобы новые видео записывались в H.264, или «Высокоэффективный», чтобы вернуться к HEVC.</li></ol>
+<p>По справке Apple HEVC и HEIF сжимают лучше, чем H.264 и JPEG, поэтому файлы занимают меньше места при том же визуальном качестве. Настройка действует только на новые видео, уже снятые ролики останутся в прежнем формате.</p>
+<p>Если вы отправляете видео через AirDrop, «Сообщения» или почту на устройство, которое не поддерживает HEVC, iPhone может сам передать его в более совместимом формате, например H.264. Для переноса на компьютер по кабелю в справке Apple есть отдельная настройка: «Настройки» &gt; «Приложения» &gt; «Фото», пункт «Переносить оригиналы».</p>
+<h2 id="sec-2">Как изменить формат видео на компьютере</h2>
+<p>Чтобы перевести видео из MOV в MP4 на компьютере, выполните в FFmpeg команду <code>ffmpeg -i video.mov -c copy video.mp4</code>: она без пересжатия переносит в MP4 автоматически выбранные дорожки (обычно одну видео и одну звуковую), если они совместимы с MP4. Для перевода HEVC в H.264 на Mac подходит QuickTime Player, на Windows, Mac и Linux программа HandBrake, которая кодирует видео в H.264.</p>
+<h3>QuickTime Player на Mac</h3>
+<p>По справке Apple видео в HEVC переводится в H.264 так, результат сохраняется файлом <code>.mov</code>:</p>
+<ol><li>Откройте видео в QuickTime Player.</li><li>Нажмите «Файл» &gt; «Экспортировать как».</li><li>Выберите разрешение. Для 4K и 1080p во всплывающем меню смените «Меньший размер файла (HEVC)» на «Более высокая совместимость (H.264)», для 720p и 480p QuickTime сам использует H.264.</li><li>Нажмите «Сохранить». Если вместо меню виден флажок рядом с HEVC, снимите его перед сохранением.</li></ol>
+<h3>FFmpeg на Windows, Mac и Linux</h3>
+<p>FFmpeg это бесплатная программа для командной строки, готовые сборки которой есть для Windows, macOS и Linux. По документации FFmpeg формат выходного файла определяется по расширению, которое вы указали. Две команды для двух задач, MP4 с перекодированием и MP4 с копированием дорожек:</p>
+<ul><li><code>ffmpeg -i video.mov video.mp4</code></li><li><code>ffmpeg -i video.mov -c copy video.mp4</code></li></ul>
+<ol><li><b>Первая команда</b> пересжимает видео и звук и сохраняет результат в MP4. Перекодирование занимает время и может снизить качество.</li><li><b>Вторая команда</b> с ключом <code>-c copy</code> переупаковывает видео в другой контейнер без пересжатия. По документации FFmpeg это быстро и без потери качества, но способ срабатывает не всегда: например, если новому контейнеру не хватает данных из исходного файла.</li></ol>
+<h3>HandBrake и VLC</h3>
+<p>HandBrake это бесплатный конвертер видео с открытым кодом для Windows, Mac и Linux. По странице возможностей HandBrake сохраняет видео в контейнеры MP4, MKV и WebM и кодирует в H.264, H.265, AV1, VP9 и другие кодеки.</p>
+<p>VLC это кроссплатформенный видеоплеер для Windows, macOS и Linux, который тоже умеет перекодировать. Документация VLC приводит пример перекодирования из командной строки с сохранением в контейнер MKV.</p>
+<table class="gp-table"><thead><tr><th>Программа</th><th>Чем удобна</th><th>Где работает</th></tr></thead><tbody><tr><td>QuickTime Player.</td><td>Экспорт из HEVC в H.264 через «Файл» &gt; «Экспортировать как».</td><td>На macOS.</td></tr><tr><td>FFmpeg.</td><td>Меняет контейнер без пересжатия ключом <code>-c copy</code>, в приведённой команде один исходный MOV и один выходной MP4.</td><td>На Windows, Mac и Linux.</td></tr><tr><td>HandBrake.</td><td>Окно с настройками, очередь файлов, перекодирование в H.264, контейнеры MP4, MKV и WebM.</td><td>На Windows, Mac и Linux.</td></tr><tr><td>VLC.</td><td>Плеер, который перекодирует файлы из командной строки.</td><td>На Windows, Mac и Linux.</td></tr></tbody></table>
+<h2 id="sec-3">Как изменить соотношение сторон видео</h2>
+<p>Соотношение сторон это отношение ширины кадра к высоте. Чтобы сделать из горизонтального видео 16:9 вертикальное 9:16 и сохранить ориентацию изображения, обрежьте края, когда кадр заполняется целиком, или разместите весь ролик на вертикальном холсте с полосами сверху и снизу. Поворот на 90 градусов тоже даёт 9:16, но поворачивает и само изображение. В справке Clipchamp это режимы заполнения (fill) и вписывания (fit).</p>
+<h3>На айфоне в «Фото»</h3>
+<p>По руководству iPhone видео обрезается тем же инструментом, что и фото:</p>
+<ol><li>Откройте видео в «Фото» и нажмите кнопку редактирования.</li><li>Откройте инструмент обрезки.</li><li>Выберите готовое соотношение, например «9:16», «Квадрат» или «5:7».</li><li>Проверьте, что главное осталось в рамке, и нажмите «Готово».</li></ol>
+<p>Подробно про обрезку кадра и длины ролика в статье <a href="/guides/kak-obrezat-video/">как обрезать видео</a>.</p>
+<h3>В CapCut</h3>
+<p>По странице CapCut соотношение сторон меняется кнопкой ratio на рабочем экране, среди готовых вариантов есть 1:1, 16:9 и 9:16. Тот же редактор при экспорте сохраняет видео в MP4 или MOV.</p>
+<h3>В Clipchamp</h3>
+<p>По справке Microsoft в Clipchamp есть готовые соотношения 9:16, 16:9, 1:1, 4:3, 4:5, 2:3 и 21:9. Если пропорции ролика и кадра не совпадают, вокруг видео появятся чёрные полосы. Кнопка заполнения на плавающей панели растягивает и обрезает видео так, чтобы оно заняло весь кадр.</p>
+<h2 id="sec-4">Какой формат видео нужен для Reels</h2>
+<p>Для публикации Reels через сервис или программу, которые используют Instagram API для публикации в профессиональном аккаунте, Meta требует контейнер MOV или MP4 с кодеком HEVC или H.264. Параметры видеофайла по справочнику Meta:</p>
+<table class="gp-table"><thead><tr><th>Параметр</th><th>Требование Meta</th></tr></thead><tbody><tr><td>Контейнер файла.</td><td>MOV или MP4 без списков редактирования (edit lists), служебный атом moov стоит в начале файла.</td></tr><tr><td>Кодек видео.</td><td>HEVC или H.264, построчная развёртка, закрытый GOP, цветовая субдискретизация 4:2:0.</td></tr><tr><td>Частота кадров ролика.</td><td>От 23 до 60 кадров в секунду.</td></tr><tr><td>Соотношение сторон.</td><td>От 0,01:1 до 10:1, Meta рекомендует 9:16, чтобы избежать обрезки и пустых полей.</td></tr><tr><td>Ширина кадра в пикселях.</td><td>Не больше 1920 пикселей по горизонтали.</td></tr><tr><td>Длительность ролика.</td><td>От 3 секунд до 15 минут.</td></tr><tr><td>Размер файла ролика.</td><td>Не больше 300 МБ.</td></tr><tr><td>Битрейт видео в файле.</td><td>Переменный битрейт, не больше 25 Мбит/с.</td></tr><tr><td>Звуковая дорожка.</td><td>AAC, частота до 48 кГц, моно или стерео, битрейт 128 кбит/с.</td></tr></tbody></table>
+<p>Эти параметры Meta публикует для загрузки через API, для загрузки в приложении Instagram справочник их не устанавливает. Если ролик снят в HEVC или H.264, его видеокодек входит в список Meta. Размеры кадра и безопасные зоны под интерфейс разобраны в статье <a href="/guides/razmer-rils/">размер рилс</a>.</p>
+<h2 id="sec-5">Частые ошибки</h2>
+<ul><li><b>Менять расширение файла вручную.</b> Переименование MOV в MP4 не меняет содержимое файла, для этого нужна конвертация или переупаковка.</li><li><b>Пересжимать видео без необходимости.</b> Если нужен только другой контейнер, команда FFmpeg с <code>-c copy</code> сохраняет качество.</li><li><b>Растягивать горизонтальное видео в вертикальный кадр.</b> Если изменить масштаб по ширине и высоте в разной пропорции, изображение исказится, поэтому обрежьте кадр или оставьте полосы.</li><li><b>Путать формат и соотношение сторон.</b> Контейнер и кодек меняют конвертацией, пропорции кадра меняют обрезкой или вписыванием ролика в холст 9:16, это разные операции.</li></ul>
+<h2 id="sec-6">Частые вопросы</h2>
+<h3>Как перевести видео из MOV в MP4 без потери качества?</h3>
+<p>Если дорожки MOV совместимы с MP4, выполните в FFmpeg команду <code>ffmpeg -i video.mov -c copy video.mp4</code>: по документации FFmpeg ключ <code>-c copy</code> переупаковывает видео без пересжатия. Если исходник открывается, а MP4 не поддерживает кодек одной из дорожек, эту дорожку перекодируйте, если она нужна в итоговом MP4, или исключите, если не нужна. Перекодирование может снизить качество.</p>
+<h3>Как включить H.264 для новых видео на iPhone?</h3>
+<p>Откройте «Настройки» &gt; «Камера» &gt; «Форматы» и выберите «Наиболее совместимый». Обычные новые видео будут записываться в H.264, а на поддерживаемых iPhone в том же разделе есть отдельный переключатель Apple ProRes.</p>
+<h3>Как сделать вертикальное видео из горизонтального?</h3>
+<p>На iPhone откройте видео в «Фото», включите обрезку и выберите «9:16». На компьютере выберите соотношение 9:16 в CapCut или Clipchamp.</p>
+<h3>Какой формат видео лучше для Instagram?</h3>
+<p>Для публикации Reels через API Meta указывает MOV или MP4 с кодеком HEVC или H.264 и рекомендует соотношение сторон 9:16.</p>
+<h3>Можно ли изменить формат видео на телефоне без приложений?</h3>
+<p>На iPhone можно изменить формат съёмки в настройках камеры и соотношение сторон в «Фото». Для смены контейнера уже снятого файла в статье разобраны программы для компьютера.</p>
+<h2 id="sec-7">Что делать дальше</h2>
+<p>Если публикуете Reels через подключённый сервис, проверьте следующий ролик по параметрам Meta: контейнер MOV или MP4, кодек HEVC или H.264, рекомендуемая пропорция 9:16.</p>
+<p>Если хотите, чтобы ролик из ваших исходников собирал ассистент по вашему плану, а вы проверяли результат и просили правки, откройте <a href="https://t.me/izhmukov777_bot?start=montazh" target="_blank" rel="noopener">Telegram-бота</a> и отправьте ему кодовое слово МОНТАЖ, чтобы запросить разбор «Ролик собирает ассистент на твоём ноутбуке: полная сборка монтажа». Внутри две команды установки, семь промптов монтажа с планом по тайм-кодам и чек-лист приёмки ролика.</p>
+<p>Если хотите разбирать свои ролики вместе с куратором, на странице тарифов описан тариф СПРИНТ: 10 дней работы над рилсами с куратором и разбор роликов в чате. <a href="https://vladimir-izhmukov.ru/tarify/?utm_source=baza&amp;utm_medium=article&amp;utm_campaign=kak-izmenit-format-video" target="_blank" rel="noopener">Тарифы Рилс-Магнит</a>.</p>
+<h2 id="sec-8">Источники</h2>
+<ul><li><a href="https://support.apple.com/ru-ru/116944" target="_blank" rel="noopener">Apple: форматы HEIF и HEVC на iPhone, iPad и Mac</a>.</li><li><a href="https://support.apple.com/ru-ru/guide/iphone/iph0f3ebb1dd/ios" target="_blank" rel="noopener">Apple: обрезка и поворот фото и видео на iPhone</a>.</li><li><a href="https://ffmpeg.org/ffmpeg.html" target="_blank" rel="noopener">FFmpeg: документация ffmpeg</a>.</li><li><a href="https://handbrake.fr/features.php" target="_blank" rel="noopener">HandBrake: возможности</a>.</li><li><a href="https://handbrake.fr/" target="_blank" rel="noopener">HandBrake: официальный сайт</a>.</li><li><a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">VLC: официальный сайт</a>.</li><li><a href="https://ffmpeg.org/download.html" target="_blank" rel="noopener">FFmpeg: загрузка</a>.</li><li><a href="https://docs.videolan.me/vlc-user/desktop/3.0/en/advanced/transcode/transcode_and_save.html" target="_blank" rel="noopener">VLC: перекодирование и сохранение</a>.</li><li><a href="https://www.capcut.com/resource/change-video-aspect-ratio" target="_blank" rel="noopener">CapCut: как изменить соотношение сторон видео</a>.</li><li><a href="https://www.capcut.com/resource/how-to-change-video-format" target="_blank" rel="noopener">CapCut: как изменить формат видео</a>.</li><li><a href="https://support.microsoft.com/en-us/clipchamp/how-to-change-the-aspect-ratio-of-a-video" target="_blank" rel="noopener">Microsoft: соотношение сторон в Clipchamp</a>.</li><li><a href="https://support.microsoft.com/en-us/clipchamp/how-to-change-the-aspect-ratio-of-a-video" target="_blank" rel="noopener">Microsoft: режимы fit и fill в Clipchamp</a>.</li><li><a href="https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media" target="_blank" rel="noopener">Meta: требования к видео Reels в Instagram API</a>.</li></ul>
+<p>Проверено 7 декабря 2026 года по справке Apple, документации FFmpeg, HandBrake, VLC, CapCut, Microsoft и Meta.</p></div><div class="m-cta"><div class="cta-brand"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a></div><div class="ttl">Забирай материалы в боте</div><div class="sub">Статья прочитана. Дальше самое полезное я отдаю в боте: промпты, гайды и разборы, по которым можно работать сразу.</div><a class="btn" href="https://t.me/izhmukov777_bot?start=montazh" data-gf-place="end">Запросить разбор: монтаж рилса с ассистентом на своём ноутбуке →</a><div class="m-cta-cap">Гайд в Telegram-боте, бесплатно</div></div><section class="gp-related"><h2>Читайте дальше</h2><div class="gp-related-grid"><a class="gp-related-card" href="/guides/kak-nalozhit-video-na-video/"><span class="rc-cover"><img src="/covers/kak-nalozhit-video-na-video.webp?v=b6a5d24e10" alt="Как наложить видео на видео: картинка в картинке, разделённый экран и зелёный фон в iMovie, CapCut, Clipchamp и FFmpeg, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как наложить видео на видео: картинка в картинке, разделённый экран и зелёный фон в iMovie, CapCut, Clipchamp и FFmpeg, 2026</span><span class="rc-desc">Как наложить видео на видео на телефоне и компьютере: картинка в картинке, разделённый…</span></a><a class="gp-related-card" href="/guides/kak-zapisat-ekran-na-ayfone/"><span class="rc-cover"><img src="/covers/kak-zapisat-ekran-na-ayfone.webp?v=6925747526" alt="Как записать экран на айфоне: со звуком и голосом, где кнопка записи, как остановить и где найти видео, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как записать экран на айфоне: со звуком и голосом, где кнопка записи, как остановить и где найти видео, 2026</span><span class="rc-desc">Как записать экран на айфоне: кнопка «Запись экрана» в Пункте управления, как добавить…</span></a><a class="gp-related-card" href="/guides/mobilnaya-semka/"><span class="rc-cover"><img src="/covers/mobilnaya-semka.webp?v=81a2a2be1d" alt="Как красиво снимать видео на телефон: основы мобильной съёмки, настройки камеры, свет и звук, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как красиво снимать видео на телефон: основы мобильной съёмки, настройки камеры, свет и звук, 2026</span><span class="rc-desc">Как красиво снимать видео на телефон: план за 10 минут, настройки камеры iPhone и…</span></a><a class="gp-related-card" href="/guides/kak-nalozhit-muzyku-na-video/"><span class="rc-cover"><img src="/covers/kak-nalozhit-muzyku-na-video.webp?v=d1063ded65" alt="Как наложить музыку на видео: на айфоне, Android и компьютере, свою песню и встроенные треки, громкость голоса и музыки, 2026" loading="lazy"></span><span class="rc-type">Статья</span><span class="rc-title">Как наложить музыку на видео: на айфоне, Android и компьютере, свою песню и встроенные треки, громкость голоса и музыки, 2026</span><span class="rc-desc">Как наложить музыку на видео: iMovie на айфоне (саундтреки, своя песня из «Файлов»)…</span></a></div></section></div><div class="m-footer"><a href="/" class="el-logo" aria-label="Владимир Ижмуков — на главную"><span class="a">владимир</span><span class="sq"></span><span class="b">ижмуков</span></a><div class="m-foot-cols"><div class="col"><div class="h">Разделы</div><a href="/instagram/">Instagram и рост</a><a href="/neyroseti/">Нейросети для контента</a><a href="/kontent/">Контент и воронки</a></div><div class="col"><div class="h">Проект</div><a href="/library/">Все гайды</a><a href="/about/">О проекте</a></div><div class="col"><div class="h">Документы</div><a href="https://blog.vladimir-izhmukov.ru/policy/" target="_blank" rel="noopener">Политика</a></div></div><div class="m-foot-bottom">© 2026 ВЛАДИМИР ИЖМУКОВ<br>Владимир Ижмуков</div></div></div></div></div></div>
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" fill="#0A0A0A"></rect>
+      <rect x="30" y="30" width="40" height="40" fill="#D4FF00"></rect>
+    </svg>
+  </template>
+
+
+
+<script src="/gf-light.js?v=00d49c0070" defer data-gf-light></script>
+</body></html>

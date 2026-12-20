@@ -88,12 +88,12 @@ const FUNNEL_PATH = (() => {
 // the article the reader just finished. Unmapped pages fall back to the general
 // entry branch.
 const START_MAP = {
-  "podpischiki-instagram-s-nulya": "nulya",
+  "podpischiki-instagram-s-nulya": "razgon",
   "reels-bez-semok-neyrosetyami": "video",
   "neyroseti-dlya-kontenta-spisok": "zamena",
   "pochemu-reels-ne-nabirayut": "ohvat",
   "kak-sdelat-virusnyy-reels": "scenario",
-  "kontent-plan-na-nedelyu": "algoritm",
+  "kontent-plan-na-nedelyu": "setka",
   "prodavat-cherez-blog": "product",
 };
 const START_DEFAULT = "statya-blog";

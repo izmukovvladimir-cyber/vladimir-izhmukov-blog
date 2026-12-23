@@ -163,8 +163,8 @@
   if (window.__gfBotAppBound) return;
   window.__gfBotAppBound = true;
 
-  // The pilot. null = every article.
-  var PILOT = ["chto-takoe-rils", "promty-dlya-neyrosetey", "karusel-v-telegram"];
+  // null = every article (23.12.2026, after the pilot); a list of slugs limits it.
+  var PILOT = null;
   var WAIT_MS = 1500;
   var ua = navigator.userAgent || "";
   if (!/iPhone|iPod|Android.*Mobile/i.test(ua)) return;

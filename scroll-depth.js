@@ -148,3 +148,85 @@
     true
   );
 })();
+
+/* phones: open the bot in the Telegram app on the first tap (jarvis 23.12.2026).
+   A t.me page that does not load leaves the person without the bot although the
+   app works, so the tap goes to tg://resolve and, if nothing opened in 1.5 s,
+   to the same t.me link as before. The href is never changed: crawlers, the
+   counter and blog-funnel-daily read it.
+   Goals: blog_bot_app (the page was left for the app), blog_bot_fallback.
+   In-app browsers (Yandex app, VK, Instagram: a WebView may replace the page
+   with an error on tg://, and then no fallback can run) keep the plain link
+   until it is checked on a real phone. */
+(function () {
+  if (typeof window === "undefined" || !window.document) return;
+  if (window.__gfBotAppBound) return;
+  window.__gfBotAppBound = true;
+
+  // The pilot. null = every article.
+  var PILOT = ["chto-takoe-rils", "promty-dlya-neyrosetey", "karusel-v-telegram"];
+  var WAIT_MS = 1500;
+  var ua = navigator.userAgent || "";
+  if (!/iPhone|iPod|Android.*Mobile/i.test(ua)) return;
+  if (/; wv\)|YaApp|YaSearch|YandexSearch|FBAN|FBAV|Instagram|VKAndroidApp|VKClient|OKApp|MAX\//i.test(ua)) return;
+
+  var tag = document.currentScript || document.querySelector('script[src*="scroll-depth.js"][data-ym]');
+  var YM = Number((tag && tag.getAttribute && tag.getAttribute("data-ym")) || 0);
+  var attempt = null; // the tap that is still waiting for the app
+
+  function goal(name) {
+    try {
+      if (YM && typeof window.ym === "function") window.ym(YM, "reachGoal", name);
+    } catch (e) {}
+  }
+
+  // window, bubble phase: after gf-app.jsx has put the final ?start= into the href
+  window.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var m = /\/guides\/([^\/.]+)/.exec(location.pathname);
+    if (!m || (PILOT && PILOT.indexOf(m[1]) < 0)) return;
+    var web = a.href;
+    var link = /^https:\/\/t\.me\/(izhmukov777_bot)\?start=([A-Za-z0-9_-]{1,64})$/.exec(web);
+    if (!link) return;
+    e.preventDefault();
+    if (attempt) {
+      if (attempt.web === web && !attempt.blurred) return; // double tap
+      attempt.stop(); // another link, or a new tap after a dialog: the last tap wins
+    }
+    attempt = open(web, "tg://resolve?domain=" + link[1] + "&start=" + link[2]);
+  });
+
+  function open(web, app) {
+    var self = { web: web, blurred: false, stop: stop };
+    var timer = setTimeout(fallback, WAIT_MS);
+    function stop() {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", gone);
+      window.removeEventListener("pagehide", gone);
+      window.removeEventListener("blur", blur);
+      window.removeEventListener("focus", focus);
+      if (attempt === self) attempt = null;
+    }
+    function gone(ev) {
+      if (ev.type === "visibilitychange" && !document.hidden) return;
+      stop();
+      goal("blog_bot_app");
+    }
+    function fallback() {
+      if (document.hidden) return; // visibilitychange is on its way
+      stop();
+      goal("blog_bot_fallback");
+      location.href = web;
+    }
+    // the system asks which app to open: wait for the answer, count nothing yet
+    function blur() { self.blurred = true; clearTimeout(timer); }
+    function focus() { if (self.blurred) { clearTimeout(timer); timer = setTimeout(fallback, 500); } }
+    document.addEventListener("visibilitychange", gone);
+    window.addEventListener("pagehide", gone);
+    window.addEventListener("blur", blur);
+    window.addEventListener("focus", focus);
+    location.href = app;
+    return self;
+  }
+})();

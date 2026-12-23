@@ -131,17 +131,21 @@ const BOT_CAPTION = FUNNEL.botCtaCaption || "";
 // the brand values above; no brand bot link = no override either.
 const BOT_DEFAULT = { url: BOT_URL, text: BOT_TEXT };
 function botFor(a) {
-  if (!BOT_URL || !a || (!a.botText && !a.botStart)) return BOT_DEFAULT;
+  if (!BOT_URL || !a || (!a.botText && !a.botStart && !a.botWord)) return BOT_DEFAULT;
   return {
     url: a.botStart ? `${FUNNEL_URL}?start=${encodeURIComponent(a.botStart)}` : BOT_URL,
     text: a.botText || BOT_TEXT,
+    word: a.botWord || "",
   };
 }
+// Manual way in for people whose t.me link does not open (frontmatter bot_cta_word).
+const botHint = (bot) => (bot.word ? `Не открылось? Найди в Telegram @${FUNNEL_PATH.replace(/^\/+/, "")} и напиши слово ${bot.word}` : "");
 const escHtml = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Raw-HTML twin of <BotCta>, for the CTA spliced into the article body string.
 function botCtaHtml(place, bot = BOT_DEFAULT) {
   return `<div class="gf-botcta" data-gf-botcta="${place}"><a class="cta-btn" href="${escHtml(bot.url)}" data-gf-place="${place}">${escHtml(bot.text)} →</a>`
-    + (BOT_CAPTION ? `<span class="gf-botcta-cap">${escHtml(BOT_CAPTION)}</span>` : "") + `</div>`;
+    + (BOT_CAPTION ? `<span class="gf-botcta-cap">${escHtml(BOT_CAPTION)}</span>` : "")
+    + (botHint(bot) ? `<span class="gf-botcta-cap">${escHtml(botHint(bot))}</span>` : "") + `</div>`;
 }
 // Mid CTA goes right after the closing tag of the 2nd <h2>; fewer than 2 H2 = none.
 function withMidCta(html, bot = BOT_DEFAULT) {
@@ -174,6 +178,7 @@ function BotCta({ place, bot = BOT_DEFAULT }) {
     <div className="gf-botcta" data-gf-botcta={place}>
       <a className="cta-btn" href={bot.url} data-gf-place={place}>{bot.text} →</a>
       {BOT_CAPTION && <span className="gf-botcta-cap">{BOT_CAPTION}</span>}
+      {botHint(bot) && <span className="gf-botcta-cap">{botHint(bot)}</span>}
     </div>
   );
 }
@@ -502,6 +507,7 @@ function CtaDark({ grid, social, bot = BOT_DEFAULT }) {
           <React.Fragment>
             <a className="cta-btn" href={bot.url} data-gf-place="end">{bot.text} →</a>
             {BOT_CAPTION && <span className="cta-fine">{BOT_CAPTION}</span>}
+            {botHint(bot) && <span className="cta-fine">{botHint(bot)}</span>}
           </React.Fragment>
         ) : (
           <React.Fragment>
@@ -1228,6 +1234,7 @@ function MobileArticle({ article, initialTheme }) {
               <React.Fragment>
                 <a className="btn" href={bot.url} data-gf-place="end">{bot.text} →</a>
                 {BOT_CAPTION && <div className="m-cta-cap">{BOT_CAPTION}</div>}
+                {botHint(bot) && <div className="m-cta-cap">{botHint(bot)}</div>}
               </React.Fragment>
             ) : <a className="btn" href={utm("cta")}>{CTA_TEXT} →</a>}
           </div>

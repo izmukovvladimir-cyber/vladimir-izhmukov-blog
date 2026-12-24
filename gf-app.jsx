@@ -705,6 +705,7 @@ function guideToArticle(g) {
     botTop: g.botTop || "",
     botText: g.botText || "",
     botStart: g.botStart || "",
+    botWord: g.botHintWord || "",
     // «Похожие материалы» (recirculation block) — resolve related slugs → full guides.
     related: (g.related || []).map((s) => GF_BY_SLUG[s]).filter(Boolean),
   };

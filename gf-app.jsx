@@ -93,7 +93,7 @@ const START_MAP = {
   "neyroseti-dlya-kontenta-spisok": "zamena",
   "pochemu-reels-ne-nabirayut": "ohvat-blog",
   "kak-sdelat-virusnyy-reels": "scenario",
-  "kontent-plan-na-nedelyu": "setka",
+  "kontent-plan-na-nedelyu": "setka-blog",
   "prodavat-cherez-blog": "product",
 };
 const START_DEFAULT = "statya-blog";

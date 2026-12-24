@@ -91,7 +91,7 @@ const START_MAP = {
   "podpischiki-instagram-s-nulya": "razgon",
   "reels-bez-semok-neyrosetyami": "video",
   "neyroseti-dlya-kontenta-spisok": "zamena",
-  "pochemu-reels-ne-nabirayut": "ohvat",
+  "pochemu-reels-ne-nabirayut": "ohvat-blog",
   "kak-sdelat-virusnyy-reels": "scenario",
   "kontent-plan-na-nedelyu": "setka",
   "prodavat-cherez-blog": "product",
@@ -148,8 +148,13 @@ function botCtaHtml(place, bot = BOT_DEFAULT) {
     + (botHint(bot) ? `<span class="gf-botcta-cap">${escHtml(botHint(bot))}</span>` : "") + `</div>`;
 }
 // Mid CTA goes right after the closing tag of the 2nd <h2>; fewer than 2 H2 = none.
-function withMidCta(html, bot = BOT_DEFAULT) {
+// Mode "s1" (frontmatter bot_cta_mid → a.botMid): right before that <h2>, at the end of the first section.
+function withMidCta(html, bot = BOT_DEFAULT, mode = "") {
   if (!BOT_URL || !html) return html;
+  if (mode === "s1") {
+    const h = html.indexOf("<h2", html.indexOf("<h2") + 1);
+    return h > 0 ? html.slice(0, h) + botCtaHtml("mid", bot) + html.slice(h) : html;
+  }
   let at = 0;
   for (let i = 0; i < 2; i++) {
     const j = html.indexOf("</h2>", at);
@@ -703,6 +708,7 @@ function guideToArticle(g) {
     outcome: g.outcome || "",
     bodyHtml: g.bodyHtml || "",
     botTop: g.botTop || "",
+    botMid: g.botMid || "",
     botText: g.botText || "",
     botStart: g.botStart || "",
     botWord: g.botHintWord || "",
@@ -970,7 +976,7 @@ function Content({ article, cta, rich }) {
               <StepsGuide steps={a.steps} />
             </React.Fragment>
           )}
-          <div className="gp-article-body" dangerouslySetInnerHTML={{ __html: withMidCta(withTopCta(a.bodyHtml, a.botTop, bot), bot) }} />
+          <div className="gp-article-body" dangerouslySetInnerHTML={{ __html: withMidCta(withTopCta(a.bodyHtml, a.botTop, bot), bot, a.botMid) }} />
           {!isArticle && a.outcome && <Callout label="РЕЗУЛЬТАТ">{a.outcome}</Callout>}
         </React.Fragment>
       ) : (
@@ -1215,7 +1221,7 @@ function MobileArticle({ article, initialTheme }) {
               {a.type !== "article" && a.steps && a.steps.length > 0 && (
                 <React.Fragment><h2>Что понадобится</h2><StepsGuide steps={a.steps} /></React.Fragment>
               )}
-              <div className="gp-article-body" dangerouslySetInnerHTML={{ __html: withMidCta(withTopCta(a.bodyHtml, a.botTop, bot), bot) }} />
+              <div className="gp-article-body" dangerouslySetInnerHTML={{ __html: withMidCta(withTopCta(a.bodyHtml, a.botTop, bot), bot, a.botMid) }} />
               {a.type !== "article" && a.outcome && <Callout label="РЕЗУЛЬТАТ">{a.outcome}</Callout>}
             </React.Fragment>
           ) : (

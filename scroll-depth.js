@@ -97,6 +97,48 @@
   else document.addEventListener("DOMContentLoaded", check);
 })();
 
+/* what every bot goal says about itself (30.12.2026): article, phone or computer, system, and own=1 for our
+   own checks (an automated browser, or a phone that once opened any article with ?gf_own=1; ?gf_own=0 ends it).
+   Reports leave a visit with the parameter own out. */
+(function () {
+  if (typeof window === "undefined" || !window.document || window.__gfBot) return;
+  var nav = window.navigator || {};
+  var ua = nav.userAgent || "";
+  var phone = /iPhone|iPod|Android.*Mobile/i.test(ua);
+  var inApp = /; wv\)|YaApp|YaSearch|YandexSearch|FBAN|FBAV|Instagram|VKAndroidApp|VKClient|OKApp|MAX\//i.test(ua);
+  var own = nav.webdriver === true;
+  try {
+    var q = /[?&]gf_own=([01])/.exec(location.search);
+    if (q && q[1] === "1") localStorage.setItem("gfOwn", "1");
+    if (q && q[1] === "0") localStorage.removeItem("gfOwn");
+    if (localStorage.getItem("gfOwn")) own = true;
+  } catch (e) {}
+  var tag = document.currentScript || document.querySelector('script[src*="scroll-depth.js"][data-ym]');
+  var ym = Number((tag && tag.getAttribute && tag.getAttribute("data-ym")) || 0);
+  if (own && ym && typeof window.ym === "function") {
+    try { window.ym(ym, "params", { own: 1 }); } catch (e) {}
+  }
+  window.__gfBot = {
+    phone: phone,
+    inApp: inApp,
+    place: function (a) {
+      return a.getAttribute("data-gf-place") || (/m-banner/.test(a.className) ? "bar" : "text");
+    },
+    params: function (more) {
+      var m = /\/guides\/([^\/.]+)/.exec(location.pathname);
+      var o = {
+        article: m ? m[1] : location.pathname,
+        device: phone ? "phone" : /iPad|Android/i.test(ua) ? "tablet" : "computer",
+        os: /Android/i.test(ua) ? "Android" : /iPhone|iPad|iPod/i.test(ua) ? "iOS" : /Windows/i.test(ua) ? "Windows" : /Mac OS/i.test(ua) ? "macOS" : "other"
+      };
+      if (inApp) o.browser = "in-app";
+      if (own) o.own = 1;
+      for (var k in more) if (more[k]) o[k] = more[k];
+      return o;
+    }
+  };
+})();
+
 /* outbound-click tracker — same pages, same counter (read from data-ym).
    Fires ONCE per click into Yandex.Metrika:
      • blog_bot_click    — a link into the Telegram bot (t.me/izhmukov777_bot)
@@ -119,7 +161,7 @@
 
   function goalFor(href) {
     if (!href) return null;
-    if (/izhmukov777_bot|t\.me\//i.test(href)) return "blog_bot_click";
+    if (/t\.me\/izhmukov777_bot/i.test(href)) return "blog_bot_click";
     if (/\/tarify\/|\/reels-chatgpt\/|\/nabor-start\/|\/guide-/i.test(href))
       return "blog_tarify_click";
     return null;
@@ -138,7 +180,10 @@
         // Bot CTAs placed by gf-app.jsx (#1803) carry data-gf-place=top|mid|end.
         var place = a.getAttribute("data-gf-place");
         if (typeof window.ym === "function" && YM) {
-          if (place) window.ym(YM, "reachGoal", goal, { place: place });
+          var bot = window.__gfBot;
+          if (goal === "blog_bot_click" && bot)
+            window.ym(YM, "reachGoal", goal, bot.params({ place: bot.place(a), way: bot.phone && !bot.inApp ? "app" : "t.me" }));
+          else if (place) window.ym(YM, "reachGoal", goal, { place: place });
           else window.ym(YM, "reachGoal", goal);
         }
         if (typeof window.gtag === "function")
@@ -166,7 +211,7 @@
   // null = every article (23.12.2026, after the pilot); a list of slugs limits it.
   var PILOT = null;
   var WAIT_MS = 1500;
-  var ua = navigator.userAgent || "";
+  var ua = (window.navigator || {}).userAgent || "";
   if (!/iPhone|iPod|Android.*Mobile/i.test(ua)) return;
   if (/; wv\)|YaApp|YaSearch|YandexSearch|FBAN|FBAV|Instagram|VKAndroidApp|VKClient|OKApp|MAX\//i.test(ua)) return;
 
@@ -176,7 +221,8 @@
 
   function goal(name) {
     try {
-      if (YM && typeof window.ym === "function") window.ym(YM, "reachGoal", name);
+      if (YM && typeof window.ym === "function")
+        window.ym(YM, "reachGoal", name, window.__gfBot ? window.__gfBot.params({ place: attempt && attempt.place }) : undefined);
     } catch (e) {}
   }
 
@@ -195,6 +241,7 @@
       attempt.stop(); // another link, or a new tap after a dialog: the last tap wins
     }
     attempt = open(web, "tg://resolve?domain=" + link[1] + "&start=" + link[2]);
+    attempt.place = window.__gfBot && window.__gfBot.place(a);
   });
 
   function open(web, app) {
@@ -210,13 +257,13 @@
     }
     function gone(ev) {
       if (ev.type === "visibilitychange" && !document.hidden) return;
-      stop();
       goal("blog_bot_app");
+      stop();
     }
     function fallback() {
       if (document.hidden) return; // visibilitychange is on its way
-      stop();
       goal("blog_bot_fallback");
+      stop();
       location.href = web;
     }
     // the system asks which app to open: wait for the answer, count nothing yet
@@ -229,4 +276,54 @@
     location.href = app;
     return self;
   }
+})();
+
+/* goal blog_bot_seen (30.12.2026): a bot button stood on the screen by at least half for a second.
+   Once per visit for each place (bar | top | mid | end | text) of each article. */
+(function () {
+  if (typeof window === "undefined" || !window.document || !window.IntersectionObserver) return;
+  if (window.__gfBotSeenBound) return;
+  window.__gfBotSeenBound = true;
+  var tag = document.currentScript || document.querySelector('script[src*="scroll-depth.js"][data-ym]');
+  var YM = Number((tag && tag.getAttribute && tag.getAttribute("data-ym")) || 0);
+  var bot = window.__gfBot;
+  if (!YM || !bot) return;
+  var sent = {};
+  function seen(a) {
+    var place = bot.place(a);
+    var key = "gfSeen:" + bot.params({}).article + ":" + place;
+    try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+    // the desktop page of a phone answers with an empty ym while the browser goes to /m/: not a real counter
+    if (sent[key] || typeof window.ym !== "function" || /^function\s*\(\)\s*\{\s*\}$/.test(String(window.ym))) return;
+    sent[key] = 1;
+    try { sessionStorage.setItem(key, "1"); } catch (e) {}
+    try { window.ym(YM, "reachGoal", "blog_bot_seen", bot.params({ place: place })); } catch (e) {}
+  }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (x) {
+      var a = x.target;
+      clearTimeout(a.__gfSeenT);
+      if (x.intersectionRatio >= 0.5) arm(a);
+      a.__gfSeenIn = x.intersectionRatio >= 0.5;
+    });
+  }, { threshold: [0, 0.5] });
+  function arm(a) {
+    clearTimeout(a.__gfSeenT);
+    a.__gfSeenT = setTimeout(function () { if (!document.hidden) seen(a); }, 1000);
+  }
+  document.addEventListener("visibilitychange", function () {
+    document.querySelectorAll('a[href*="t.me/izhmukov777_bot"]').forEach(function (a) {
+      if (document.hidden) clearTimeout(a.__gfSeenT);
+      else if (a.__gfSeenIn) arm(a);
+    });
+  });
+  function scan() {
+    document.querySelectorAll('a[href*="t.me/izhmukov777_bot"]').forEach(function (a) {
+      if (!a.__gfSeenOn) { a.__gfSeenOn = 1; io.observe(a); }
+    });
+  }
+  // the page of the catalogue draws its links after load
+  scan();
+  document.addEventListener("DOMContentLoaded", scan);
+  [1500, 4000].forEach(function (t) { setTimeout(scan, t); });
 })();

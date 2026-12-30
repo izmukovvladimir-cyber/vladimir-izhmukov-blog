@@ -140,12 +140,17 @@ function botFor(a) {
 }
 // Manual way in for people whose t.me link does not open (frontmatter bot_cta_word).
 const botHint = (bot) => (bot.word ? `Не открылось? Найди в Telegram @${FUNNEL_PATH.replace(/^\/+/, "")} и напиши слово ${bot.word}` : "");
+// QR next to the first button, wide screens only (funnel.botQr; the picture is built from the page: bin/blog_qr.py).
+const BOT_QR = !!FUNNEL.botQr;
+const qrSrc = (bot) => (BOT_QR ? `/qr/${(/[?&]start=([A-Za-z0-9_-]+)/.exec(bot.url) || [])[1] || ""}.svg` : "");
+const QR_TEXT = "Удобнее с телефона? Наведи камеру, откроется бот";
 const escHtml = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 // Raw-HTML twin of <BotCta>, for the CTA spliced into the article body string.
 function botCtaHtml(place, bot = BOT_DEFAULT) {
   return `<div class="gf-botcta" data-gf-botcta="${place}"><a class="cta-btn" href="${escHtml(bot.url)}" data-gf-place="${place}">${escHtml(bot.text)} →</a>`
     + (BOT_CAPTION ? `<span class="gf-botcta-cap">${escHtml(BOT_CAPTION)}</span>` : "")
-    + (botHint(bot) ? `<span class="gf-botcta-cap">${escHtml(botHint(bot))}</span>` : "") + `</div>`;
+    + (botHint(bot) ? `<span class="gf-botcta-cap">${escHtml(botHint(bot))}</span>` : "")
+    + (BOT_QR && place === "top" ? `<div class="gf-botqr"><img src="${qrSrc(bot)}" alt="QR-код: открыть бота в Telegram" width="112" height="112" loading="lazy"><span>${QR_TEXT}</span></div>` : "") + `</div>`;
 }
 // Mid CTA goes right after the closing tag of the 2nd <h2>; fewer than 2 H2 = none.
 // Mode "s1" (frontmatter bot_cta_mid → a.botMid): right before that <h2>, at the end of the first section.
@@ -184,6 +189,9 @@ function BotCta({ place, bot = BOT_DEFAULT }) {
       <a className="cta-btn" href={bot.url} data-gf-place={place}>{bot.text} →</a>
       {BOT_CAPTION && <span className="gf-botcta-cap">{BOT_CAPTION}</span>}
       {botHint(bot) && <span className="gf-botcta-cap">{botHint(bot)}</span>}
+      {BOT_QR && place === "top" && (
+        <div className="gf-botqr"><img src={qrSrc(bot)} alt="QR-код: открыть бота в Telegram" width="112" height="112" loading="lazy" /><span>{QR_TEXT}</span></div>
+      )}
     </div>
   );
 }
@@ -712,6 +720,7 @@ function guideToArticle(g) {
     botText: g.botText || "",
     botStart: g.botStart || "",
     botWord: g.botHintWord || "",
+    botBar: g.botBar || "",
     // «Похожие материалы» (recirculation block) — resolve related slugs → full guides.
     related: (g.related || []).map((s) => GF_BY_SLUG[s]).filter(Boolean),
   };
@@ -1192,6 +1201,7 @@ function MobileC({ initialTheme, scroll, demoScrolled }) {
 function MobileArticle({ article, initialTheme }) {
   const a = article || ARTICLES.claude;
   const bot = botFor(a);
+  const ownBar = !COMMUNITY_UI && BOT_URL && a.botBar; // frontmatter bot_bar_text
   const [theme, setTheme] = useState(getStoredTheme(initialTheme));
   const night = theme === "dark";
   return (
@@ -1201,8 +1211,10 @@ function MobileArticle({ article, initialTheme }) {
         {FUNNEL_ON && (
         <div className="m-banner">
           {COMMUNITY_UI && <span className="live-dot"></span>}
-          <span className="m-banner-txt">{COMMUNITY_UI ? "Эфир в среду · закрытое AI-комьюнити" : CTA_TITLE}</span>
-          <a className="m-banner-cta" href={utm("banner")}>{COMMUNITY_UI ? "Вступить →" : "Забрать →"}</a>
+          <span className="m-banner-txt">{COMMUNITY_UI ? "Эфир в среду · закрытое AI-комьюнити" : ownBar ? a.botBar : CTA_TITLE}</span>
+          {ownBar
+            ? <a className="m-banner-cta" href={bot.url} data-gf-place="bar">Забрать →</a>
+            : <a className="m-banner-cta" href={utm("banner")}>{COMMUNITY_UI ? "Вступить →" : "Забрать →"}</a>}
         </div>
         )}
         <div className="m-content">

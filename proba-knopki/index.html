@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Проба кнопки</title>
+<style>body{font:17px/1.45 system-ui,sans-serif;margin:0;padding:20px;max-width:520px;color:#141414;background:#fff}a.b{display:block;margin:14px 0;padding:17px;border-radius:12px;background:#141414;color:#d4ff3a;text-decoration:none;font-weight:600;text-align:center}#log{white-space:pre-wrap;background:#f1f1ec;border-radius:12px;padding:14px;font-size:15px}</style></head><body>
+<h1 style="font-size:23px">Проба кнопки бота</h1>
+<p>Нажми кнопку 1, посмотри, что открылось, и вернись сюда. Потом так же кнопки 2 и 3. В конце пришли снимок этой страницы.</p>
+<a class="b" data-n="1" href="#">Кнопка 1</a><a class="b" data-n="2" href="#">Кнопка 2</a><a class="b" data-n="3" href="#">Кнопка 3</a>
+<div id="log"></div>
+<script>
+(function(){
+var web="https://t.me/izhmukov777_bot?start=proba",q="resolve?domain=izhmukov777_bot&start=proba";
+var url={1:"tg://"+q,2:"intent://"+q+"#Intent;scheme=tg;S.browser_fallback_url="+encodeURIComponent(web)+";end",3:web};
+var box=document.getElementById("log"),key="gfProba",rows=[];
+try{rows=JSON.parse(sessionStorage.getItem(key)||"[]")}catch(e){}
+function save(){try{sessionStorage.setItem(key,JSON.stringify(rows))}catch(e){}draw()}
+function draw(){box.textContent=(rows.length?rows.join("\n"):"Пока ничего не нажато")+"\n\nБраузер: "+navigator.userAgent}
+var off=null;
+document.querySelectorAll("a.b").forEach(function(a){var n=a.getAttribute("data-n");a.href=url[n];a.addEventListener("click",function(){
+if(off)off();
+var t=Date.now(),i=rows.push("Кнопка "+n+": нажата, страница никуда не ушла")-1,left=false;save();
+function gone(e){if(e.type==="visibilitychange"&&!document.hidden||left)return;left=true;rows[i]="Кнопка "+n+": "+(e.type==="pagehide"?"открылась веб-страница":"открылось приложение")+" через "+(Date.now()-t)+" мс";save()}
+window.addEventListener("pagehide",gone);document.addEventListener("visibilitychange",gone);
+off=function(){window.removeEventListener("pagehide",gone);document.removeEventListener("visibilitychange",gone)};setTimeout(off,8000)})});
+draw()})();
+</script></body></html>
